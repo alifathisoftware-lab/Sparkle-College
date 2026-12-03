@@ -9,6 +9,9 @@
 <script>
 // decide before paint: cinematic mode only when motion is allowed
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');
+// language: saved choice, else Arabic
+const LANG=localStorage.lang==='en'?'en':'ar';
+if(LANG==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}
 </script>
 <style>
 @font-face{font-family:Lama;src:url("Fonts/Lama%20Sans/ArbFONTS-LamaSans-Regular.ttf");font-weight:400}
@@ -38,6 +41,9 @@ svg.i{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stro
 header{position:fixed;inset:0 0 auto;z-index:40;display:flex;align-items:center;justify-content:space-between;padding:18px 4vw;
   background:linear-gradient(#05020acc,transparent)}
 header img{height:42px}
+.h-actions{display:flex;align-items:center;gap:12px}
+.lang{width:46px;height:46px;border-radius:50%;border:1px solid #ffffff40;background:#ffffff0d;color:#fff;font:700 .9rem Lama,system-ui,sans-serif;cursor:pointer;transition:.3s}
+.lang:hover,.lang:focus-visible{border-color:var(--gold-l);color:var(--gold-l)}
 .cta{display:inline-flex;align-items:center;gap:10px;padding:12px 28px;border-radius:50px;font-weight:900;color:#1a0f00;
   background:var(--gold-grad);background-size:200% 100%;box-shadow:0 0 30px #f5c23044;cursor:pointer;border:0;font-family:inherit;font-size:1rem;transition:background-position .6s,box-shadow .3s}
 .cta:hover,.cta:focus-visible{background-position:100% 0;box-shadow:0 0 50px #f5c23088}
@@ -49,8 +55,9 @@ header img{height:42px}
 #timeline .now b{color:var(--gold-l);margin-left:6px}
 #timeline .bar{position:relative;flex:1;height:2px;background:#ffffff1f;border-radius:2px}
 #timeline .fill{position:absolute;inset:0;background:var(--gold-grad);transform-origin:right;transform:scaleX(0);border-radius:2px;box-shadow:0 0 10px var(--gold-l)}
-#timeline .dot{position:absolute;top:50%;width:11px;height:11px;margin:-5.5px -5.5px 0 0;border-radius:50%;background:var(--night);border:1.5px solid #ffffff55;cursor:pointer;padding:0;transition:.3s}
+#timeline .dot{position:absolute;top:50%;width:11px;height:11px;margin-top:-5.5px;margin-inline-start:-5.5px;border-radius:50%;background:var(--night);border:1.5px solid #ffffff55;cursor:pointer;padding:0;transition:.3s}
 #timeline .dot.on{background:var(--gold-l);border-color:var(--gold-l);box-shadow:0 0 12px var(--gold-l)}
+[dir=ltr] #timeline .fill{transform-origin:left}
 #timeline .dot span{position:absolute;bottom:18px;right:50%;transform:translateX(50%);white-space:nowrap;opacity:0;transition:.3s;color:#fff;pointer-events:none}
 #timeline .dot:hover span,#timeline .dot:focus-visible span{opacity:1}
 
@@ -206,8 +213,11 @@ html:not(.anim) .path-head{position:static;margin:0 auto 30px}
   .track svg.con{width:120px}.track p{display:none}
   .dest .grid{grid-template-columns:1fr}
   .planets{flex-direction:column;justify-content:space-between;align-items:stretch;inset:24vh 8vw 10vh}
-  .planet{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:center;text-align:right;width:auto}
-  .orb{margin:0}.planet p{display:none}
+  .planet{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:center;text-align:start;width:auto}
+  .orb{margin:0;grid-row:span 2}.planet small{align-self:end}.planet h3{align-self:start}.planet p{display:none}
+  .tracks{padding:17vh 6vw 9vh}.tracks .head h2{font-size:1.6rem}.track svg.con{width:96px}.subjects span{font-size:.75rem;padding:2px 10px}
+  #timeline{inset:auto 0 0;padding:10px 4vw 14px;background:linear-gradient(transparent,#05020af2 45%)}
+  .h-actions{gap:8px}.lang{width:40px;height:40px}header .cta{padding:10px 18px;font-size:.9rem}
   .panel{padding:28px}
   header .ghost{display:none}
 }
@@ -250,7 +260,10 @@ html:not(.anim) .path-head{position:static;margin:0 auto 30px}
 
 <header>
   <a href="#ch0"><img src="LOGO/Landscape/Landspace%20Vertical%20lockup.svg" alt="Sparkle International College"></a>
-  <a class="cta" href="#ch6">ابدأ رحلتك</a>
+  <div class="h-actions">
+    <button class="lang" id="lang" type="button" aria-label="English / العربية">EN</button>
+    <a class="cta" href="#ch6">ابدأ رحلتك</a>
+  </div>
 </header>
 
 <nav id="timeline" aria-label="فصول الرحلة">
@@ -402,7 +415,7 @@ html:not(.anim) .path-head{position:static;margin:0 auto 30px}
         <button class="cta" type="submit">إرسال عبر واتساب</button>
       </form>
     </div>
-    <footer>© 2026 Sparkle International College · Illuminating the Path to University</footer>
+    <footer dir="ltr">© 2026 Sparkle International College · Illuminating the Path to University</footer>
   </section>
 </main>
 
@@ -413,12 +426,87 @@ if(!window.Motion)root.classList.remove('anim'); // library missing: static page
 const ANIM=root.classList.contains('anim');
 document.querySelectorAll('svg.logo textPath').forEach(tp=>{let gold=false;
   tp.innerHTML=[...tp.dataset.t].map(c=>{if(c==='|'){gold=!gold;return''}return `<tspan${gold?' fill="#f5c230"':''}>${c===' '?'&#160;':c}</tspan>`}).join('')});
+/* ---------- language ---------- */
+const EN={"تخطّي":"Skip",
+"ابدأ رحلتك":"Start your journey",
+"البداية":"The Beginning",
+"International A-Level School · طرابلس":"International A-Level School · Tripoli",
+"رحلتك إلى الجامعة":"Your journey to university",
+"تبدأ بشرارة":"starts with a spark",
+"مدرسة سباركل الثانوية الدولية، أُنشئت خصيصًا لمرحلة A-Level الدولية بقسميها الطبي والهندسي.":"Sparkle International College was built specifically for the international A-Level stage, with Medical and Engineering tracks.",
+"مرّر لتبدأ الرحلة":"Scroll to begin",
+"كل نجمٍ في السماء":"Every star in the sky",
+"كان يومًا شرارة.":"was once a spark.",
+"وكل حلمٍ كبير":"And every big dream",
+"يحتاج من يُنير طريقه.":"needs someone to light its path.",
+"نحن الضوء الذي يرافقك في آخر خطوتين قبل الجامعة":"We are the light beside you for the last two steps before university",
+"طريقٌ واضح من الصف 12":"A clear path from Grade 12",
+"إلى الجامعة":"to university",
+"المحطة الأولى":"First stop",
+"الصف الثاني عشر":"Grade 12",
+"AS Level: بناء الأساس العلمي بمنهج دولي.":"AS Level: building a solid scientific foundation with an international curriculum.",
+"المحطة الثانية":"Second stop",
+"الصف الثالث عشر":"Grade 13",
+"A2 Level: التعمّق والتحضير للامتحانات الدولية.":"A2 Level: going deeper and preparing for the international exams.",
+"الوجهة":"Destination",
+"الجامعة":"University",
+"كليات الطب والهندسة، في ليبيا وحول العالم.":"Medicine and Engineering faculties, in Libya and around the world.",
+"مداران":"Two orbits",
+"اختر":"Choose",
+"مدارك":"your orbit",
+"القسم الطبي":"Medical Track",
+"للطامحين إلى الطب وطب الأسنان والصيدلة والعلوم الصحية.":"For students aiming at medicine, dentistry, pharmacy and health sciences.",
+"القسم الهندسي":"Engineering Track",
+"أساس قوي في الرياضيات والفيزياء لكليات الهندسة وتقنية المعلومات.":"A strong base in mathematics and physics for engineering and IT faculties.",
+"لماذا سباركل؟":"Why Sparkle?",
+"أربعة أسباب":"Four reasons",
+"تجعل الطريق أقصر":"that make the path shorter",
+"شهادة دولية":"International certificate",
+"شهادة A-Level معترف بها في جامعات ليبيا والعالم.":"An A-Level certificate recognised by universities in Libya and worldwide.",
+"كادر متميز":"Outstanding teachers",
+"معلمون بكفاءة وخبرة ومهنية عالية.":"Qualified, experienced and highly professional teachers.",
+"تخصص واحد":"One focus",
+"نركّز على A-Level فقط، لذلك نتقنه.":"We focus only on A-Level, so we master it.",
+"متابعة فردية":"Personal follow-up",
+"نرافق كل طالب حتى يوم الامتحان.":"We stay with every student until exam day.",
+"\"الرياضيات هي، بطريقتها الخاصة، شعر الأفكار المنطقية.\"":"\"Mathematics is, in its own way, the poetry of logical ideas.\"",
+"المستقبل":"The future",
+"يبدأ هنا":"starts here",
+"انضم إلى سباركل، وابدأ آخر خطوتين قبل الجامعة.":"Join Sparkle and take the last two steps before university.",
+"سجّل الآن":"Register now",
+"الهاتف":"Phone",
+"البريد الإلكتروني":"Email",
+"العنوان":"Address",
+"طرابلس، ليبيا":"Tripoli, Libya",
+"فيسبوك":"Facebook",
+"طلب تسجيل مبدئي":"Pre-registration request",
+"اسم الطالب":"Student name",
+"رقم الهاتف":"Phone number",
+"القسم":"Track",
+"إرسال عبر واتساب":"Send via WhatsApp",
+"فصول الرحلة":"Journey chapters",
+"الشرارة":"The Spark",
+"الطريق":"The Path",
+"المدارات":"The Orbits",
+"لماذا سباركل":"Why Sparkle",
+"الإلهام":"Inspiration",
+"Sparkle International College | رحلتك إلى الجامعة":"Sparkle International College | Your journey to university"};
+const t=s=>LANG==='en'&&EN[s]||s;
+if(LANG==='en'){
+  // swap every Arabic text node / label for its English version
+  const w=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;
+  while(n=w.nextNode()){const k=n.nodeValue.trim();if(EN[k])n.nodeValue=n.nodeValue.replace(k,EN[k])}
+  document.querySelectorAll('[data-title],[aria-label]').forEach(e=>['data-title','aria-label'].forEach(a=>{const v=e.getAttribute(a);if(v&&EN[v])e.setAttribute(a,EN[v])}));
+  document.title=t(document.title);
+}
+const langBtn=document.getElementById('lang');langBtn.textContent=LANG==='en'?'ع':'EN';
+langBtn.onclick=()=>{localStorage.lang=LANG==='en'?'ar':'en';location.reload()};
 const clamp=v=>Math.max(0,Math.min(1,v)),seg=(p,a,b)=>clamp((p-a)/(b-a)); // progress of p inside [a,b]
 
 /* ---------- form -> WhatsApp (no server) ---------- */
 // shortcut: assumes 093-4268756 has WhatsApp; change number here if not
 $('#reg').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
-  const msg=`طلب تسجيل مبدئي\nالاسم: ${f.get('name')}\nالهاتف: ${f.get('phone')}\nالقسم: ${f.get('track')}`;
+  const msg=`${t('طلب تسجيل مبدئي')}\n${t('اسم الطالب')}: ${f.get('name')}\n${t('الهاتف')}: ${f.get('phone')}\n${t('القسم')}: ${f.get('track')}`;
   open('https://wa.me/218934268756?text='+encodeURIComponent(msg),'_blank')};
 
 /* ---------- starfield ---------- */
@@ -455,7 +543,7 @@ function chapterStarts(){const max=document.documentElement.scrollHeight-innerHe
 let starts=chapterStarts();addEventListener('resize',()=>{starts=chapterStarts();placeDots()});
 const dots=chapters.map((c,i)=>{const d=document.createElement('button');d.className='dot';d.setAttribute('aria-label',c.dataset.title);
   d.innerHTML=`<span>${c.dataset.title}</span>`;d.onclick=()=>c.scrollIntoView({behavior:'smooth'});bar.append(d);return d});
-function placeDots(){dots.forEach((d,i)=>d.style.right=starts[i]*100+'%')}placeDots();
+function placeDots(){dots.forEach((d,i)=>d.style.insetInlineStart=starts[i]*100+'%')}placeDots();
 scroll(p=>{
   $('#timeline .fill').style.transform=`scaleX(${p})`;
   let i=0;starts.forEach((s,k)=>{if(p>=s-.002)i=k});
@@ -512,7 +600,8 @@ sc('#ch3',p=>{
 
 /* ---------- 4 horizontal journey ---------- */
 const track=$('.hz-track');
-sc('#ch4',p=>{track.style.transform=`translateX(${seg(p,.05,.95)*Math.max(0,track.scrollWidth-innerWidth)}px)`});
+// RTL content overflows to the left (move right); LTR overflows right (move left)
+sc('#ch4',p=>{track.style.transform=`translateX(${(LANG==='en'?-1:1)*seg(p,.05,.95)*Math.max(0,track.scrollWidth-innerWidth)}px)`});
 
 /* ---------- 5 quote lights up word by word ---------- */
 const qp=$('.quote p');qp.innerHTML=qp.textContent.split(' ').map(w=>`<span class="w">${w}</span>`).join(' ');
