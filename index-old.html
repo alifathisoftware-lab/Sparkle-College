@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparkle International College | مدرسة سباركل الثانوية الدولية</title>
+<meta name="description" content="مدرسة سباركل الثانوية الدولية - طرابلس، ليبيا. برنامج A-Level الدولي بقسميه الطبي والهندسي.">
+<link rel="icon" href="LOGO/Stamp/Stemp%20Vertical%20lockup.png">
+<style>
+@font-face{font-family:Lama;src:url("Fonts/Lama%20Sans/ArbFONTS-LamaSans-Regular.ttf");font-weight:400}
+@font-face{font-family:Lama;src:url("Fonts/Lama%20Sans/ArbFONTS-LamaSans-Bold.ttf");font-weight:700}
+@font-face{font-family:Lama;src:url("Fonts/Lama%20Sans/ArbFONTS-LamaSans-Black.ttf");font-weight:900}
+:root{--purple:#87509b;--violet:#c072db;--gold:#ddac17;--gold-l:#f5c230;--dark:#1e1026;--ink:#2a1833;
+  --gold-grad:linear-gradient(90deg,#ddac17,#ffef8a,#ecc440);--purple-grad:linear-gradient(135deg,#87509b,#c072db)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Lama,system-ui,sans-serif;color:var(--ink);line-height:1.8;background:#fff}
+a{color:inherit;text-decoration:none}
+img{max-width:100%}
+.wrap{max-width:1180px;margin:auto;padding:0 24px}
+.gold-text{background:var(--gold-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+
+header{position:fixed;inset:0 0 auto;z-index:50;transition:.3s}
+header .wrap{display:flex;align-items:center;justify-content:space-between;padding-block:14px}
+header .logo{height:50px;filter:brightness(0) invert(1);transition:.3s}
+header.solid{background:#fff;box-shadow:0 4px 24px #1e102614}
+header.solid .logo{filter:none}
+nav{display:flex;gap:28px;font-weight:700;color:#fff}
+header.solid nav{color:var(--ink)}
+nav a{position:relative}
+nav a::after{content:"";position:absolute;right:0;bottom:-4px;width:0;height:2px;background:var(--gold);transition:.3s}
+nav a:hover::after,nav a:focus-visible::after{width:100%}
+.menu-btn{display:none;background:none;border:0;font-size:1.8rem;color:inherit;cursor:pointer}
+
+.btn{display:inline-block;padding:14px 34px;border-radius:50px;font-weight:900;transition:background .3s,color .3s,box-shadow .3s;cursor:pointer;border:2px solid transparent;font-family:inherit;font-size:1rem}
+.btn-gold{background:var(--gold-grad);color:var(--dark);box-shadow:0 8px 30px #ddac1755}
+.btn-gold:hover{box-shadow:0 12px 36px #ddac1788}
+.btn-line{border-color:#fff8;color:#fff}
+.btn-line:hover{background:#fff;color:var(--purple)}
+
+.hero{position:relative;min-height:100vh;display:flex;align-items:center;color:#fff;overflow:hidden;
+  background:linear-gradient(120deg,#1e1026f2 30%,#87509bb3),url("Facebook/Facebook%20Cover.jpg") center/cover}
+.stars{position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(#f5c23088 1.5px,transparent 1.5px);background-size:46px 46px;
+  mask-image:linear-gradient(to top,#000,transparent 70%);animation:drift 40s linear infinite}
+@keyframes drift{to{background-position:0 -460px}}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center;padding-top:90px}
+.badge{display:inline-block;border:1px solid #f5c23088;color:var(--gold-l);padding:6px 18px;border-radius:30px;font-size:.9rem;margin-bottom:18px;background:#f5c23014}
+.hero h1{font-size:clamp(2.2rem,5.5vw,4rem);font-weight:900;line-height:1.3}
+.hero p{font-size:1.2rem;opacity:.85;margin:18px 0 34px;max-width:560px}
+.hero .actions{display:flex;gap:14px;flex-wrap:wrap}
+.emblem{justify-self:center;width:min(340px,80%);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;
+  background:radial-gradient(circle,#fff 55%,#ffffffd0);box-shadow:0 0 0 10px #f5c23033,0 0 80px #f5c23066}
+.emblem img{width:62%}
+
+.stats{position:relative;z-index:2;margin-top:-70px}
+.stats .box{background:#fff;border-radius:24px;box-shadow:0 20px 60px #87509b26;display:grid;grid-template-columns:repeat(4,1fr);padding:34px 10px}
+.stat{text-align:center;padding:0 10px;border-left:1px solid #eee}
+.stat:last-child{border:0}
+.stat b{display:block;font-size:2.4rem;font-weight:900;color:var(--purple);line-height:1.2}
+.stat span{color:#776a7c}
+
+section{padding:110px 0}
+.head{text-align:center;max-width:640px;margin:0 auto 56px}
+.head small{color:var(--gold);font-weight:900;letter-spacing:1px}
+.head h2{font-size:clamp(1.8rem,3.5vw,2.6rem);font-weight:900;line-height:1.4}
+.wing{display:block;width:110px;height:14px;margin:14px auto 0}
+
+.about .wrap{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.about .pic{border-radius:28px;min-height:420px;background:var(--purple-grad);position:relative;overflow:hidden;display:grid;place-items:center}
+.about .pic img{width:60%;filter:brightness(0) invert(1);opacity:.95}
+.about .pic::after{content:"";position:absolute;inset:16px;border:2px solid #f5c23088;border-radius:20px}
+.about small{color:var(--gold);font-weight:900}
+.about h2{font-size:2.2rem;font-weight:900;line-height:1.4;margin:6px 0 18px}
+.about p{color:#5d5163;margin-bottom:16px}
+.checks{list-style:none;display:grid;gap:10px;margin:22px 0 30px}
+.checks li::before{content:"✦";color:var(--gold);margin-left:10px}
+
+.tracks{background:#f8f3fa}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:28px}
+.cards{perspective:900px}
+.card{background:#fff;border-radius:24px;padding:40px 34px;position:relative;overflow:hidden;transition:box-shadow .35s;box-shadow:0 6px 24px #87509b14}
+.card::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--purple-grad)}
+.card:hover{box-shadow:0 20px 50px #87509b33}
+.icon{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;font-size:1.9rem;background:var(--purple-grad);margin-bottom:20px;box-shadow:0 8px 20px #87509b44;color:#fff;font-weight:900}
+.card h3{font-size:1.35rem;font-weight:900;margin-bottom:8px}
+.card p{color:#6b5f70}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.tags span{background:#f3eaf7;color:var(--purple);padding:4px 14px;border-radius:20px;font-size:.85rem;font-weight:700}
+
+.why .cards{grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.why .card{text-align:center;padding:34px 24px}
+.why .icon{margin-inline:auto;background:var(--gold-grad)}
+
+.quote{background:var(--dark);color:#fff;text-align:center;position:relative;overflow:hidden}
+.quote blockquote{font-size:clamp(1.3rem,2.6vw,1.9rem);font-weight:700;max-width:820px;margin:auto;line-height:1.7}
+.quote cite{display:block;margin-top:20px;color:var(--gold-l);font-style:normal}
+
+.contact .wrap{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.info{display:grid;gap:18px;align-content:start}
+.info a,.info div{display:flex;gap:16px;align-items:center;background:#f8f3fa;padding:20px 22px;border-radius:18px;transition:.3s}
+.info a:hover{background:#efe3f4}
+.info .icon{margin:0;width:52px;height:52px;font-size:1.4rem;flex-shrink:0}
+.info b{display:block}
+.info p span{color:#6b5f70;unicode-bidi:plaintext}
+form{background:var(--purple-grad);color:#fff;padding:38px;border-radius:24px;display:grid;gap:14px}
+form h3{font-size:1.5rem;font-weight:900}
+label{font-size:.95rem}
+input,select{width:100%;margin-top:6px;padding:13px 16px;border-radius:12px;border:0;font-family:inherit;font-size:1rem}
+input:focus,select:focus{outline:3px solid var(--gold-l)}
+
+footer{background:var(--dark);color:#fffa;padding:50px 0 30px;text-align:center}
+footer img{height:56px;filter:brightness(0) invert(1);margin-bottom:12px}
+
+.wa{position:fixed;left:22px;bottom:22px;width:58px;height:58px;border-radius:50%;background:#25d366;color:#fff;display:grid;place-items:center;font-size:1.7rem;box-shadow:0 8px 24px #25d36666;z-index:60}
+
+/* hidden start states only apply when JS+Motion run (html.anim), so content never stays invisible */
+html.anim .reveal,html.anim .hero .word,html.anim .hero .fade{opacity:0}
+.hero .word{display:inline-block}
+#progress{position:fixed;inset:0 0 auto;height:3px;background:var(--gold-grad);transform-origin:right;transform:scaleX(0);z-index:70}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:100;display:grid;place-items:center;pointer-events:auto}
+#intro .half{position:absolute;inset-inline:0;height:50.5%;background:radial-gradient(ellipse at center,#3a1f47,var(--dark) 70%)}
+#intro .top{top:0;background-position:center bottom}
+#intro .bottom{bottom:0}
+#intro .stage{position:relative;text-align:center;color:#fff}
+#intro svg.stamp{width:min(220px,50vw);height:auto;overflow:visible}
+#intro .shine{position:absolute;inset:0 0 auto;margin:auto;width:min(220px,50vw);aspect-ratio:1;pointer-events:none;
+  background:linear-gradient(105deg,transparent 40%,#fff9 50%,transparent 60%);background-size:250% 100%;background-position:150% 0;mix-blend-mode:overlay}
+#intro .tag{margin-top:22px;font-weight:900;font-size:clamp(1rem,2.6vw,1.4rem);color:var(--violet);direction:ltr}
+#intro .tag b{color:var(--gold-l)}
+#intro .twinkle{position:absolute;width:4px;height:4px;border-radius:50%;background:var(--gold-l);box-shadow:0 0 8px var(--gold-l);opacity:0}
+#skip{position:absolute;bottom:26px;left:26px;background:none;border:1px solid #fff5;color:#fffc;padding:6px 18px;border-radius:30px;font-family:inherit;cursor:pointer}
+#skip:hover,#skip:focus-visible{background:#fff2}
+html:not(.anim) #intro{display:none}
+
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+@media(max-width:880px){
+  .menu-btn{display:block;color:#fff}
+  header.solid .menu-btn{color:var(--ink)}
+  nav{position:fixed;inset:78px 16px auto;flex-direction:column;gap:6px;background:#fff;color:var(--ink);padding:16px;border-radius:18px;box-shadow:0 20px 50px #0003;display:none}
+  nav.open{display:flex}
+  nav a{padding:10px}
+  .hero .wrap,.about .wrap,.contact .wrap{grid-template-columns:1fr}
+  .emblem{width:220px}
+  .stats .box{grid-template-columns:repeat(2,1fr);row-gap:24px}
+  .stat:nth-child(2){border:0}
+  .about .pic{min-height:280px}
+}
+</style>
+</head>
+<body>
+<script>
+// decide before paint: animate only if motion allowed; intro once per visit
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');
+</script>
+<div id="progress"></div>
+<div id="intro" aria-hidden="true">
+  <div class="half top"></div><div class="half bottom"></div>
+  <div class="stage">
+    <svg class="stamp" id="Layer_3" data-name="Layer 3" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 426.9 426.62">
+  <defs>
+    <style>
+      .cls-1 {
+        fill: #c072db;
+      }
+
+      .cls-2 {
+        fill: url(#linear-gradient-2);
+      }
+
+      .cls-3 {
+        fill: url(#linear-gradient-4);
+      }
+
+      .cls-4 {
+        fill: url(#linear-gradient-3);
+      }
+
+      .cls-5 {
+        fill: url(#linear-gradient-5);
+      }
+
+      .cls-6 {
+        fill: url(#linear-gradient-8);
+      }
+
+      .cls-7 {
+        fill: url(#Earthtone_4-2);
+      }
+
+      .cls-8 {
+        fill: url(#linear-gradient-7);
+      }
+
+      .cls-9 {
+        fill: #87509b;
+      }
+
+      .cls-10 {
+        fill: url(#linear-gradient-6);
+      }
+
+      .cls-11 {
+        fill: url(#linear-gradient);
+      }
+
+      .cls-12 {
+        fill: url(#Earthtone_4);
+      }
+    </style>
+    <linearGradient id="linear-gradient" x1="138.85" y1="410.41" x2="274.94" y2="410.41" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f5c230"/>
+      <stop offset=".34" stop-color="#ecc440"/>
+      <stop offset=".44" stop-color="#fffa8a"/>
+      <stop offset=".68" stop-color="#ddac17"/>
+      <stop offset="1" stop-color="#ffff95"/>
+    </linearGradient>
+    <linearGradient id="Earthtone_4" data-name="Earthtone 4" x1="403.81" y1="195.55" x2="433.82" y2="195.55" gradientTransform="translate(-6.92 3.07)" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#e5ca9b"/>
+      <stop offset=".5" stop-color="#e0bf86"/>
+      <stop offset="1" stop-color="#d09f43"/>
+    </linearGradient>
+    <linearGradient id="Earthtone_4-2" data-name="Earthtone 4" x1="6.92" x2="36.93" xlink:href="#Earthtone_4"/>
+    <linearGradient id="linear-gradient-2" x1="184.44" y1="355.29" x2="184.44" y2="176.79" gradientUnits="userSpaceOnUse">
+      <stop offset=".19" stop-color="#c072db"/>
+      <stop offset=".46" stop-color="#87509b"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-3" x1="253.22" y1="349.25" x2="253.22" y2="219.25" gradientUnits="userSpaceOnUse">
+      <stop offset=".19" stop-color="#c072db"/>
+      <stop offset=".62" stop-color="#87509b"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-4" x1="170.11" y1="262.15" x2="258.45" y2="262.15" xlink:href="#linear-gradient"/>
+    <linearGradient id="linear-gradient-5" x1="213.58" y1="233.39" x2="213.58" y2="157.67" gradientUnits="userSpaceOnUse">
+      <stop offset=".35" stop-color="#87509b"/>
+      <stop offset="1" stop-color="#ae67c7"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-6" x1="213.45" y1="133.6" x2="213.45" y2="200.07" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#f5c230"/>
+      <stop offset=".34" stop-color="#ecc440"/>
+      <stop offset=".44" stop-color="#fffa8a"/>
+      <stop offset=".68" stop-color="#ddac17"/>
+      <stop offset="1" stop-color="#ffff95"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-7" x1="205.21" y1="237.47" x2="221.75" y2="237.47" gradientUnits="userSpaceOnUse">
+      <stop offset=".23" stop-color="#87509b"/>
+      <stop offset="1" stop-color="#ae67c7"/>
+    </linearGradient>
+    <linearGradient id="linear-gradient-8" x1="213.48" y1="67.05" x2="213.48" y2="211.96" xlink:href="#linear-gradient-6"/>
+  </defs>
+  <g id="Layer_2" data-name="Layer 2">
+    <g>
+      <g>
+        <g>
+          <path class="cls-9" d="M30.47,169.09c-1.71,1.77-3.73,2.89-6.05,3.36l-2.5-6.01c3.11-1.13,5.13-3.29,6.08-6.46.41-1.4.52-2.58.32-3.55-.2-.97-.7-1.57-1.5-1.81-.6-.18-1.19-.07-1.75.33-.57.4-1.19,1.2-1.87,2.39l-2.49,4.31c-1.46,2.49-3.1,4.21-4.95,5.17s-3.84,1.12-5.98.48c-1.72-.51-3.11-1.42-4.16-2.71-1.05-1.29-1.69-2.9-1.92-4.82-.24-1.92-.01-4.02.67-6.33.76-2.55,1.95-4.68,3.58-6.4,1.63-1.72,3.45-2.88,5.48-3.47l2.55,6.03c-2.75,1.33-4.49,3.25-5.24,5.77-.38,1.29-.48,2.33-.28,3.13.19.8.64,1.3,1.32,1.51.52.15,1.05,0,1.61-.44.55-.44,1.19-1.29,1.91-2.54l2.58-4.46c2.8-4.83,6.38-6.6,10.74-5.31,1.83.55,3.31,1.53,4.42,2.95,1.11,1.42,1.79,3.16,2.02,5.22.24,2.07,0,4.29-.71,6.67-.85,2.88-2.14,5.2-3.86,6.97Z"/>
+          <path class="cls-9" d="M24.82,109.69c1.5-.96,3.16-1.45,5-1.47s3.71.47,5.61,1.45c1.88.97,3.34,2.21,4.38,3.71s1.6,3.14,1.68,4.92-.35,3.57-1.28,5.37l-2.71,5.25,7.61,3.93-3.42,6.62-26.64-13.76,6.13-11.88c.93-1.8,2.14-3.18,3.64-4.15ZM34.09,118.76c-.28-.85-1.02-1.59-2.21-2.2-1.07-.55-2.07-.71-3.03-.48-.96.23-1.68.82-2.16,1.75l-2.24,4.34,7.08,3.66,2.24-4.34c.5-.96.61-1.87.32-2.73Z"/>
+          <path class="cls-9" d="M57.33,103.34l2.75,4.16-4.83,6.28-17.07-27,4.83-6.28,30.77,9.16-4.83,6.29-4.76-1.55-6.87,8.93ZM46.4,87.82l7.24,9.77,4.07-5.3-11.31-4.48Z"/>
+          <path class="cls-9" d="M86.72,77.51l-5.6,4.91-19.78-22.55,10.5-9.21c1.37-1.21,2.94-1.98,4.69-2.32,1.75-.34,3.48-.23,5.19.33,1.7.56,3.16,1.52,4.36,2.9,1.41,1.61,2.23,3.44,2.45,5.49.22,2.05-.15,3.98-1.1,5.8l-.27.47,12.05,3.22-6.76,5.93-11.01-3.39-1.19,1.05,6.47,7.38ZM81.09,59.14c.06-.93-.22-1.75-.84-2.45-.6-.69-1.37-1.06-2.3-1.12-.93-.06-1.75.22-2.45.84l-4.12,3.61,4.43,5.06,4.12-3.62c.71-.62,1.09-1.39,1.15-2.32Z"/>
+          <path class="cls-9" d="M113.68,39.64l17.98,6.89-7.96,4.63-11.45-4.79-.96,3.88,3.53,6.07-6.44,3.75-15.07-25.93,6.45-3.74,6.74,11.59,2.34-16.87,7.78-4.52-2.91,19.03Z"/>
+          <path class="cls-9" d="M160.7,35.79l-19.55,6.92-10-28.27,7.03-2.49,7.7,21.77,12.52-4.43,2.3,6.5Z"/>
+          <path class="cls-9" d="M192.59,29.66l-21.05,3.46-4.86-29.59L187.32.13l1.09,6.64-13.32,2.19.76,4.65,12.22-2,1.07,6.55-12.22,2,.84,5.12,13.74-2.25,1.09,6.64Z"/>
+          <path class="cls-9" d="M227.55,28.03c-2.2-1.64-3.76-3.7-4.69-6.18-.93-2.48-1.23-5.17-.89-8.06.34-2.89,1.26-5.45,2.77-7.65s3.53-3.86,6.06-4.94c2.53-1.08,5.44-1.43,8.73-1.04,2.75.32,5.16,1.27,7.22,2.83,2.06,1.56,3.63,3.62,4.71,6.16l-6.42,2.87c-.53-1.33-1.37-2.44-2.5-3.33-1.13-.89-2.41-1.43-3.83-1.59-1.67-.2-3.16.01-4.47.62-1.31.61-2.35,1.53-3.13,2.76-.78,1.23-1.26,2.64-1.45,4.23-.29,2.5.16,4.63,1.36,6.39,1.2,1.77,3.09,2.8,5.67,3.1,1.44.17,2.83-.06,4.15-.68,1.32-.62,2.4-1.53,3.23-2.73l5.47,4.44c-1.51,2.3-3.45,3.93-5.84,4.9-2.39.97-5,1.29-7.83.96-3.38-.4-6.16-1.42-8.36-3.05Z"/>
+          <path class="cls-9" d="M265.29,35.11c-1.85-2.01-3-4.34-3.48-7-.47-2.66-.21-5.44.8-8.36,1.01-2.91,2.51-5.27,4.53-7.07,2.01-1.8,4.36-2.92,7.05-3.37,2.69-.44,5.52-.16,8.49.87,2.97,1.02,5.38,2.54,7.22,4.55,1.85,2.01,3,4.34,3.48,7,.47,2.66.21,5.44-.8,8.36-1.01,2.91-2.52,5.27-4.52,7.07-2.01,1.8-4.36,2.92-7.05,3.36-2.69.45-5.52.16-8.49-.87-2.97-1.03-5.38-2.54-7.22-4.55ZM281.14,32.76c1.92-1,3.3-2.73,4.15-5.18.85-2.46.83-4.67-.06-6.64-.89-1.97-2.5-3.36-4.82-4.16-2.32-.8-4.44-.7-6.36.3-1.92,1-3.3,2.73-4.15,5.19-.85,2.46-.83,4.67.07,6.64.89,1.97,2.5,3.36,4.82,4.16,2.32.8,4.44.7,6.36-.3Z"/>
+          <path class="cls-9" d="M316,60.32l-17.87-10.52,15.21-25.84,6.42,3.78-11.71,19.9,11.45,6.74-3.5,5.94Z"/>
+          <path class="cls-9" d="M340.88,80.38l-15.81-13.41,19.39-22.87,5.69,4.82-14.93,17.61,10.13,8.59-4.46,5.26Z"/>
+          <path class="cls-9" d="M362.34,104.87l-13.61-16.43,23.09-19.13,13.34,16.1-5.18,4.29-8.61-10.39-3.63,3,7.9,9.53-5.11,4.24-7.9-9.53-3.99,3.31,8.88,10.72-5.18,4.29Z"/>
+          <path class="cls-9" d="M380.75,133.45c-2.12-1.45-3.82-3.36-5.1-5.71-1.62-2.99-2.39-5.85-2.32-8.59.07-2.74.85-5.19,2.34-7.36,1.48-2.17,3.51-3.95,6.07-5.34,2.56-1.39,5.18-2.1,7.85-2.14,2.68-.04,5.19.66,7.55,2.1,2.35,1.44,4.31,3.59,5.88,6.48,1.14,2.11,1.78,4.35,1.89,6.72.12,2.37-.25,4.64-1.09,6.79l-6.67-3.3c.46-1.13.67-2.29.64-3.49-.03-1.2-.34-2.33-.91-3.38-.81-1.48-1.83-2.58-3.08-3.3-1.25-.72-2.6-1.04-4.06-.97-1.46.08-2.9.5-4.33,1.28-2.19,1.19-3.65,2.78-4.39,4.8-.74,2.01-.5,4.15.72,6.41,1.35,2.48,3.11,3.9,5.28,4.25l2.26-1.22-2.78-5.12,5.35-2.9,6.03,11.11-10.22,5.5c-2.49-.27-4.79-1.14-6.91-2.58Z"/>
+          <path class="cls-9" d="M392.99,170.55l-6.29-20.39,28.66-8.84,6.17,19.97-6.43,1.98-3.98-12.9-4.5,1.39,3.65,11.83-6.35,1.96-3.65-11.83-4.95,1.53,4.11,13.3-6.43,1.98Z"/>
+        </g>
+        <g>
+          <path class="cls-9" d="M22.12,232.38l-18.4,1.24-.24-3.55,18.4-1.24.24,3.55Z"/>
+          <path class="cls-9" d="M6.02,253.17l-1.68-12.24,18.27-2.51.48,3.52-15.01,2.06,1.2,8.72-3.26.45Z"/>
+          <path class="cls-9" d="M9.93,271.22l-2.76-12.05,17.98-4.11.79,3.47-14.77,3.38,1.96,8.58-3.21.74Z"/>
+          <path class="cls-9" d="M13.08,279.49c.26-1.32.84-2.46,1.73-3.43.9-.97,2.06-1.69,3.47-2.16l10.5-3.48,1.12,3.38-10.68,3.54c-1.22.4-2.07,1.07-2.55,1.99-.48.93-.51,2.02-.1,3.27.44,1.32,1.12,2.19,2.03,2.61.92.43,2,.44,3.23.03l10.68-3.54,1.13,3.4-10.5,3.48c-1.42.47-2.78.59-4.08.37-1.31-.23-2.45-.79-3.43-1.69-.98-.91-1.73-2.11-2.22-3.61-.48-1.45-.59-2.83-.34-4.15Z"/>
+          <path class="cls-9" d="M27.54,316.31l-1.5-3.16,12.13-5.76-14.44.9-1.17-2.47,9.93-10.4-12.14,5.76-1.51-3.19,16.66-7.9,1.97,4.14-10.66,11.1,15.49-.91,1.9,4-16.66,7.91Z"/>
+          <path class="cls-9" d="M49.16,316.5l-15.85,9.43-1.82-3.05,15.84-9.44,1.82,3.06Z"/>
+          <path class="cls-9" d="M46.56,345.48l-1.94-2.72,4.9-14.89-10.29,7.35-2.03-2.85,15.01-10.72,1.94,2.72-4.9,14.9,10.29-7.35,2.03,2.85-15.01,10.72Z"/>
+          <path class="cls-9" d="M56.28,351.49l-3.59,1.4-2.53-2.83,18.46-7.02,2.49,2.79-8.91,17.71-2.51-2.81,1.76-3.45-5.18-5.8ZM67.35,346.83l-8.03,3.47,3.7,4.14,4.33-7.61Z"/>
+          <path class="cls-9" d="M73.61,353.46l2.26-2.39,10.86,10.25-2.26,2.4-4.14-3.91-10.4,11.02-2.57-2.42,10.4-11.02-4.16-3.92Z"/>
+          <path class="cls-9" d="M92.93,366.32l-11.67,14.28-2.75-2.25,11.67-14.28,2.75,2.25Z"/>
+          <path class="cls-9" d="M100.38,394.44l-2.76-1.9-.47-15.68-7.17,10.42-2.89-1.98,10.45-15.2,2.76,1.9.47,15.68,7.17-10.42,2.89,1.98-10.45,15.19Z"/>
+          <path class="cls-9" d="M119.07,404.2c-1.52-.07-3-.49-4.46-1.27-1.77-.94-3.09-2.12-3.96-3.54-.88-1.42-1.31-2.94-1.29-4.56.01-1.62.44-3.23,1.28-4.81.85-1.6,1.96-2.86,3.31-3.79,1.36-.93,2.88-1.43,4.55-1.49,1.68-.06,3.37.36,5.09,1.28,1.38.74,2.5,1.71,3.36,2.95.86,1.23,1.38,2.58,1.57,4.06l-3.52.4c-.08-.94-.37-1.79-.89-2.57-.51-.78-1.21-1.4-2.09-1.87-1.05-.56-2.1-.81-3.14-.74-1.04.06-2,.41-2.87,1.02-.88.62-1.59,1.45-2.14,2.49s-.84,2.08-.87,3.12c-.03,1.04.23,2.01.76,2.93.53.91,1.33,1.65,2.41,2.21.9.48,1.76.77,2.59.88s1.65.02,2.46-.29l1.24-2.33-3.63-1.93,1.37-2.58,6.51,3.46-3.3,6.15c-1.38.62-2.83.89-4.35.82Z"/>
+          <path class="cls-11" d="M138.85,397.29l1.13-3.09,14.04,5.11-1.12,3.09-5.35-1.94-5.18,14.24-3.32-1.21,5.18-14.24-5.37-1.95ZM168.55,422.2l-3.45-.87,1.73-6.9-8.12-2.04-1.73,6.9-3.45-.87,4.49-17.89,3.45.87-1.96,7.79,8.13,2.04,1.96-7.79,3.45.87-4.49,17.89ZM188.6,425.4l-12.52-1.8,2.63-18.25,12.26,1.77-.46,3.18-8.76-1.26-.63,4.4,8.16,1.18-.45,3.13-8.16-1.18-.63,4.36,9.02,1.3-.46,3.18ZM215.03,408.98c.92.54,1.63,1.3,2.14,2.26.51.96.76,2.06.75,3.29-.01,1.23-.28,2.32-.81,3.27-.52.95-1.25,1.69-2.18,2.22-.92.53-1.98.79-3.15.78l-4.48-.04-.05,5.79-3.56-.03.15-18.44,8.04.06c1.18.01,2.22.29,3.14.83ZM213.43,416.78c.53-.54.8-1.3.81-2.29,0-.89-.26-1.64-.8-2.23-.54-.59-1.22-.89-2.05-.9l-4-.03-.05,6.22,4,.03c.86,0,1.56-.26,2.09-.8ZM224.89,422.61l-1.05,3.7-3.78.31,5.55-18.95,3.73-.3,8.74,17.79-3.76.3-1.68-3.48-7.74.63ZM227.86,410.98l-2.09,8.5,5.54-.45-3.45-8.05ZM236.9,410l-.54-3.25,14.73-2.46.54,3.25-5.61.94,2.5,14.94-3.48.58-2.5-14.94-5.64.94ZM274.94,417.1l-3.43.94-1.88-6.86-8.08,2.21,1.88,6.86-3.43.94-4.88-17.79,3.43-.94,2.12,7.75,8.08-2.21-2.12-7.75,3.43-.94,4.87,17.79Z"/>
+          <path class="cls-9" d="M281.81,398.66l-1.3-3.02,13.72-5.91,1.3,3.03-5.23,2.25,5.99,13.91-3.24,1.4-5.99-13.91-5.25,2.26Z"/>
+          <path class="cls-9" d="M308.97,401.9c-1.68,0-3.23-.43-4.65-1.31-1.42-.87-2.59-2.12-3.48-3.73s-1.35-3.25-1.34-4.92c0-1.67.44-3.22,1.33-4.65.88-1.43,2.14-2.59,3.76-3.5,1.63-.9,3.27-1.36,4.94-1.36,1.67,0,3.22.44,4.64,1.32,1.42.88,2.58,2.12,3.49,3.73.9,1.61,1.34,3.25,1.34,4.92,0,1.67-.44,3.22-1.32,4.64-.87,1.42-2.12,2.59-3.75,3.5-1.63.91-3.28,1.36-4.96,1.36ZM314.58,395.42c.53-.91.78-1.9.77-2.98-.02-1.08-.32-2.14-.9-3.18s-1.33-1.86-2.23-2.43c-.91-.58-1.89-.88-2.94-.91-1.05-.03-2.07.24-3.07.79s-1.76,1.29-2.3,2.2c-.53.91-.8,1.91-.78,2.98.02,1.08.32,2.14.9,3.18.58,1.04,1.33,1.85,2.23,2.43.91.58,1.89.88,2.95.91,1.06.02,2.09-.24,3.08-.8,1-.56,1.76-1.29,2.29-2.2Z"/>
+          <path class="cls-9" d="M337.02,384.31c-1.32.2-2.6.04-3.82-.48-1.22-.52-2.29-1.37-3.21-2.54l-6.82-8.72,2.8-2.19,6.93,8.86c.79,1.01,1.7,1.58,2.73,1.73,1.03.14,2.07-.2,3.11-1.01,1.09-.85,1.68-1.78,1.78-2.8.09-1.01-.26-2.02-1.06-3.05l-6.93-8.86,2.82-2.21,6.82,8.72c.92,1.18,1.49,2.42,1.72,3.72.23,1.3.08,2.57-.44,3.8s-1.4,2.33-2.65,3.31c-1.2.94-2.47,1.51-3.79,1.71Z"/>
+          <path class="cls-9" d="M363.93,361.34l-2.39,2.34-15.47-2.55,8.84,9.03-2.5,2.45-12.9-13.18,2.39-2.34,15.47,2.55-8.85-9.04,2.5-2.45,12.9,13.18Z"/>
+          <path class="cls-9" d="M357.25,340.96l13.94,12.07-2.33,2.69-13.94-12.07,2.33-2.69Z"/>
+          <path class="cls-9" d="M381.33,340.13l-2.48,3.35-18.82-5.57,2.27-3.07,14.44,4.49-8.55-12.45,2.27-3.07,10.86,16.33Z"/>
+          <path class="cls-9" d="M394.85,319.09l-6.49,10.85-15.82-9.47,6.36-10.62,2.76,1.65-4.55,7.6,3.82,2.29,4.24-7.07,2.71,1.62-4.24,7.08,3.78,2.26,4.68-7.82,2.76,1.65Z"/>
+          <path class="cls-9" d="M399.66,309.67l-1.51,3.19-16.64-7.88,3.57-7.55c.47-.98,1.14-1.77,2.01-2.37.87-.6,1.84-.94,2.89-1.03,1.05-.09,2.07.09,3.03.55,1.22.58,2.13,1.45,2.73,2.62.59,1.17.78,2.39.57,3.67l-.17.53,8.07-1.48-1.73,3.84-7.79,1.24-.9,1.91,5.86,2.77ZM392.87,299.48c-.25-.71-.73-1.23-1.43-1.57-.68-.32-1.38-.35-2.1-.09-.72.26-1.24.74-1.56,1.42l-1.86,3.93,4.98,2.36,1.86-3.93c.33-.7.37-1.4.11-2.12Z"/>
+          <path class="cls-9" d="M406.54,292.28c-1.12.99-2.4,1.56-3.83,1.72l-1.02-2.94c2.18-.45,3.67-1.79,4.47-4.02.38-1.06.48-1.96.31-2.72-.18-.76-.61-1.25-1.28-1.5-.53-.19-1.04-.15-1.52.14-.49.28-1.02.87-1.6,1.76l-1.6,2.42c-1.95,2.99-4.17,4.04-6.67,3.15-1.01-.36-1.8-.94-2.39-1.74-.58-.8-.91-1.76-.99-2.9-.08-1.14.12-2.38.6-3.72.55-1.52,1.34-2.76,2.37-3.73,1.04-.96,2.17-1.55,3.41-1.78l1.03,2.97c-.9.27-1.68.71-2.34,1.32-.65.6-1.15,1.38-1.49,2.32-.36,1.01-.46,1.84-.3,2.5.17.66.57,1.1,1.22,1.33.5.18.98.12,1.44-.18.46-.3,1-.92,1.62-1.86l1.66-2.54c1.87-2.86,4.06-3.84,6.57-2.93,1.08.39,1.92,1.01,2.52,1.87.61.86.95,1.9,1.03,3.11.08,1.21-.13,2.51-.63,3.9-.61,1.7-1.48,3.05-2.59,4.04Z"/>
+          <path class="cls-9" d="M396.11,266.91l17.77,4.93-.95,3.43-17.77-4.93.95-3.43Z"/>
+          <path class="cls-9" d="M400.57,263.32l-3.23-.65,2.94-14.65,3.23.65-1.12,5.58,14.85,2.98-.69,3.46-14.85-2.98-1.12,5.6Z"/>
+          <path class="cls-9" d="M412.83,236.1l7.29.72-.35,3.57-7.29-.72-11.73,5.59.4-4.04,8.12-3.67-7.24-5.22.4-4.06,10.4,7.84Z"/>
+        </g>
+        <polygon class="cls-12" points="411.9 184.35 408.35 195.26 396.89 195.26 406.17 201.99 402.62 212.9 411.9 206.16 421.17 212.9 417.63 201.99 426.9 195.26 415.44 195.26 411.9 184.35"/>
+        <polygon class="cls-7" points="15.01 184.35 11.46 195.26 0 195.26 9.27 201.99 5.73 212.9 15.01 206.16 24.28 212.9 20.74 201.99 30.01 195.26 18.55 195.26 15.01 184.35"/>
+      </g>
+      <g>
+        <path class="cls-2" d="M213.82,291.21c-1.28-1.37-2.6-2.71-3.95-4.01-4.52-4.38-9.43-8.36-14.66-11.87-1.58-1.05-3.18-2.09-4.82-3.07-7.73-4.63-16.07-8.32-24.9-10.9-5.4-1.62-11.01-2.8-16.73-3.52-2.94,7.15-5.59,14.47-7.94,21.9,3.54.24,7.04.7,10.44,1.36,9.03,1.73,17.58,4.91,25.35,9.28,1.64.9,3.24,1.88,4.82,2.9,5.32,3.48,10.26,7.53,14.68,12.06,1.37,1.39,2.69,2.86,3.95,4.37.17.17.34.38.49.57,5.74,6.87,10.41,14.66,13.76,23.13,3.35-8.47,8.02-16.26,13.76-23.13-3.91-6.68-8.54-12.89-13.76-18.54-.15-.17-.32-.36-.49-.53Z"/>
+        <path class="cls-4" d="M263.05,261.37c-10.65,3.14-20.62,7.88-29.64,13.96-5.23,3.54-10.14,7.51-14.68,11.87,5.17,5.55,9.79,11.63,13.77,18.14,4.42-4.54,9.33-8.58,14.66-12.04,9-5.87,19.18-10.07,30.11-12.18,3.41-.68,6.91-1.13,10.44-1.35-2.35-7.45-5.01-14.75-7.94-21.92-5.74.73-11.33,1.92-16.73,3.52Z"/>
+        <path class="cls-3" d="M185.22,241.63c8.56,3.48,16.69,7.87,24.26,13-5.19,3.95-10.09,8.28-14.66,12.93-7.68-4.76-15.96-8.62-24.71-11.42,4.7-5.16,9.75-9.99,15.11-14.51ZM228.97,270.7c1.25-.87,2.52-1.7,3.81-2.52.4-.25.8-.49,1.2-.74,1.03-.63,2.07-1.26,3.12-1.86.23-.13.45-.26.68-.38,1.37-.77,2.75-1.51,4.15-2.23.24-.12.47-.25.71-.37,1.54-.77,3.1-1.51,4.68-2.21.31-.14.62-.26.93-.4,1.32-.57,2.66-1.12,4.01-1.64.36-.14.73-.28,1.1-.42,1.63-.61,3.28-1.2,4.94-1.73.06-.02.09-.04.15-.06-2.43-2.67-4.96-5.24-7.57-7.74-.18-.17-.37-.34-.55-.51-1.04-.99-2.09-1.97-3.16-2.93-1.26-1.13-2.53-2.24-3.83-3.33-1.44.59-2.86,1.21-4.27,1.84-.41.18-.81.38-1.21.57-1.05.49-2.1.98-3.14,1.5-.34.17-.69.35-1.03.52-1.22.62-2.43,1.25-3.62,1.9-.1.06-.2.11-.3.17-3.3,1.81-6.52,3.76-9.64,5.83-.24.16-.47.32-.71.48-1.73,1.17-3.44,2.36-5.1,3.6-5.19,3.84-10.1,8.07-14.68,12.65,5.23,3.58,10.12,7.58,14.68,11.97,4.54-4.38,9.45-8.39,14.66-11.97Z"/>
+        <path class="cls-1" d="M214.29,334.45h-.04c-2.15,3.43-4.86,6.12-8.09,8.09,3.19,2.11,5.87,4.83,8.09,8.09h.04c2.23-3.26,4.91-5.98,8.09-8.09-3.23-1.97-5.94-4.66-8.09-8.09Z"/>
+        <path class="cls-5" d="M180.99,186.38c7.95,0,14.71,5.05,17.23,12.13l7.69-7.84c-3.3-5.88-8.62-10.47-15.07-12.8-3.04-1.19-6.4-1.8-9.85-1.8h-36.9v.26l10.06,10.06h4.8c-.72.88-1.45,1.8-2.01,2.78-2.94,4.49-4.64,9.81-4.64,15.53,0,15.79,12.9,28.69,28.69,28.69,5.73,0,11.09-1.7,15.53-4.64,2.01-1.29,3.82-2.84,5.42-4.59l.05.05.31-.31,15.95-16.2v-.1l14.04-14.19c.1-.1.15-.21.31-.31,3.35-4.13,8.51-6.71,14.19-6.71,7.02,0,13.16,3.97,16.2,9.8,1.34,2.53,2.11,5.42,2.11,8.51,0,10.11-8.2,18.37-18.32,18.37-3.1,0-5.99-.77-8.57-2.12-4.02-2.17-7.17-5.73-8.72-10.11l-7.74,7.89c2.22,3.87,5.26,7.23,8.98,9.7,4.59,3.15,10.06,4.95,16.05,4.95,15.79,0,28.64-12.9,28.64-28.69,0-5.93-1.81-11.46-4.95-16.05-.52-.78-1.08-1.55-1.7-2.27h4.03l10.27-10.32h-36.28c-3.56,0-6.92.62-10.06,1.86-4.59,1.7-8.62,4.54-11.82,8.2v.05l-.26.31-15.17,15.38-14.29,14.5-.57.57v.05c-1.6,1.75-3.46,3.2-5.63,4.23-2.43,1.18-5.11,1.86-8,1.86-10.11,0-18.37-8.26-18.37-18.37,0-2.89.67-5.63,1.86-8,2.99-6.14,9.29-10.32,16.52-10.32Z"/>
+        <path class="cls-10" d="M248.02,154.85c-1.86-.1-18.06-.77-27.51,7.53-2.48,2.22-4.9,4.34-7.07,6.19-2.12-1.86-4.54-3.97-7.02-6.19-9.49-8.31-25.75-7.64-27.25-7.53h-56.56l10.32,10.32,46.55-.05c3.77-.16,14.76.31,20.13,5,2.12,1.86,4.13,3.66,6.04,5.26,3.3,2.94,6.09,5.42,7.79,6.92,1.7-1.5,4.49-3.97,7.79-6.92,1.91-1.6,3.92-3.4,6.04-5.26,5.37-4.69,16.36-5.21,20.44-4.95h46.24l10.32-10.32h-56.25Z"/>
+        <polygon class="cls-8" points="221.75 237.47 213.46 229.19 205.21 237.47 213.49 245.75 221.75 237.47"/>
+        <path class="cls-6" d="M148.75,127.58l3.37,9.79,2.23,6.83,4.07.04h110.14l3.95-.04,2.35-6.83,3.36-9.79,3.37-9.8,4.36-12.7h-17.06c-4.75.05-9.26-.03-13.45-.29-9.56-1.07-18.42-5.29-25.32-12.19l-16.62-16.62-15.95,15.95-.67.67c-6.9,6.9-15.76,11.12-25.32,12.19-3.79.21-8.45.28-13.45.29h-17.06l4.36,12.7,3.37,9.79ZM166.73,114.4c13.87,0,26.91-5.4,36.71-15.21l10.04-10.04,9.37,9.37h0l.67.67c9.81,9.81,22.84,15.21,36.71,15.21h12.67l-7.06,20.54h-104.71l-7.06-20.54h12.67Z"/>
+      </g>
+    </g>
+  </g>
+</svg>
+    <div class="shine"></div>
+    <p class="tag">Illuminating <b>the Path</b> to University</p>
+  </div>
+  <button id="skip" type="button">تخطّي</button>
+</div>
+
+<header id="top">
+  <div class="wrap">
+    <a href="#"><img class="logo" src="LOGO/Landscape/Landspace%20Vertical%20lockup.svg" alt="Sparkle International College"></a>
+    <button class="menu-btn" aria-label="القائمة" aria-expanded="false">☰</button>
+    <nav>
+      <a href="#about">من نحن</a>
+      <a href="#tracks">الأقسام</a>
+      <a href="#why">لماذا سباركل</a>
+      <a href="#contact">تواصل معنا</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="stars"></div>
+    <div class="wrap">
+      <div>
+        <span class="badge fade">✦ International A-Level School</span>
+        <h1><span class="word">نُنير</span> <span class="word gold-text">طريقك</span><br><span class="word">إلى</span> <span class="word">الجامعة</span></h1>
+        <p class="fade">مدرسة سباركل الثانوية الدولية، أُنشئت خصيصًا لمرحلة A-Level الدولية بقسميها الطبي والهندسي.</p>
+        <div class="actions fade">
+          <a class="btn btn-gold" href="#contact">سجّل الآن</a>
+          <a class="btn btn-line" href="#tracks">اكتشف الأقسام</a>
+        </div>
+      </div>
+      <div class="emblem fade"><img src="LOGO/Stamp/Stemp%20Vertical%20lockup.png" alt=""></div>
+    </div>
+  </section>
+
+  <div class="stats">
+    <div class="wrap">
+      <div class="box reveal">
+        <div class="stat"><b>A-Level</b><span>شهادة دولية</span></div>
+        <div class="stat"><b>2</b><span>قسمان: طبي وهندسي</span></div>
+        <div class="stat"><b>2</b><span>سنتان: الصف 12 و13</span></div>
+        <div class="stat"><b data-count="509">509+</b><span>متابع على فيسبوك</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="about" class="about">
+    <div class="wrap">
+      <div class="pic reveal"><img src="LOGO/Stamp/Stemp%20Vertical%20lockup.png" alt=""></div>
+      <div class="reveal">
+        <small>من نحن</small>
+        <h2>مدرسة ثانوية دولية تُعدّك للجامعات حول العالم</h2>
+        <p>سباركل مدرسة متخصصة في برنامج A-Level الدولي، وهو ما يعادل الصفين الثاني عشر والثالث عشر من التعليم الثانوي.</p>
+        <p>نؤمن أن الطالب يستحق تعليمًا مُركّزًا يفتح له أبواب كليات الطب والهندسة في ليبيا وخارجها.</p>
+        <ul class="checks">
+          <li>منهج دولي معتمد باللغة الإنجليزية</li>
+          <li>معلمون ذوو كفاءة وخبرة عالية</li>
+          <li>تحضير مكثّف للامتحانات الدولية</li>
+        </ul>
+        <a class="btn btn-gold" href="#contact">تواصل معنا</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="tracks" class="tracks">
+    <div class="wrap">
+      <div class="head reveal">
+        <small>الأقسام الدراسية</small>
+        <h2>اختر مسارك نحو المستقبل</h2>
+        <svg class="wing" viewBox="0 0 110 14" aria-hidden="true"><path d="M0 2h44l11 10 11-10h44" fill="none" stroke="#ddac17" stroke-width="3" stroke-linecap="round"/></svg>
+      </div>
+      <div class="cards">
+        <div class="card reveal">
+          <div class="icon">🩺</div>
+          <h3>القسم الطبي</h3>
+          <p>إعداد متين للطلاب الطامحين لدراسة الطب وطب الأسنان والصيدلة والعلوم الصحية.</p>
+          <div class="tags"><span>Biology</span><span>Chemistry</span><span>Physics</span><span>Math</span></div>
+        </div>
+        <div class="card reveal">
+          <div class="icon">📐</div>
+          <h3>القسم الهندسي</h3>
+          <p>أساس قوي في الرياضيات والفيزياء لمن يطمح لكليات الهندسة وتقنية المعلومات.</p>
+          <div class="tags"><span>Math</span><span>Further Math</span><span>Physics</span><span>Chemistry</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="why" class="why">
+    <div class="wrap">
+      <div class="head reveal">
+        <small>لماذا سباركل؟</small>
+        <h2>ما الذي يميّزنا</h2>
+        <svg class="wing" viewBox="0 0 110 14" aria-hidden="true"><path d="M0 2h44l11 10 11-10h44" fill="none" stroke="#ddac17" stroke-width="3" stroke-linecap="round"/></svg>
+      </div>
+      <div class="cards">
+        <div class="card reveal"><div class="icon">🌍</div><h3>شهادة دولية</h3><p>تُقبل في الجامعات داخل ليبيا وخارجها.</p></div>
+        <div class="card reveal"><div class="icon">👨‍🏫</div><h3>كادر متميز</h3><p>معلمون بخبرة ومهنية عالية.</p></div>
+        <div class="card reveal"><div class="icon">🎯</div><h3>تخصص واضح</h3><p>نركّز على A-Level فقط، فنتقنه.</p></div>
+        <div class="card reveal"><div class="icon">📚</div><h3>متابعة فردية</h3><p>نتابع كل طالب حتى يوم الامتحان.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="quote">
+    <div class="stars"></div>
+    <div class="wrap reveal">
+      <blockquote>"الرياضيات هي، بطريقتها الخاصة، <span class="gold-text">شعر الأفكار المنطقية</span>."</blockquote>
+      <cite>— ألبرت أينشتاين</cite>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <div class="wrap">
+      <div class="reveal">
+        <div class="head" style="text-align:right;margin:0 0 30px">
+          <small>تواصل معنا</small>
+          <h2>نسعد بزيارتك واستفساراتك</h2>
+        </div>
+        <div class="info">
+          <a href="tel:+218934268756"><span class="icon">📞</span><p><b>الهاتف</b><span>093-4268756</span></p></a>
+          <a href="mailto:sparkle.college.intl@gmail.com"><span class="icon">✉️</span><p><b>البريد الإلكتروني</b><span>sparkle.college.intl@gmail.com</span></p></a>
+          <div><span class="icon">📍</span><p><b>العنوان</b><span>طرابلس، ليبيا</span></p></div>
+          <a href="https://www.facebook.com/people/Sparkle-International-College/61577855083278/" target="_blank" rel="noopener"><span class="icon">f</span><p><b>فيسبوك</b><span>Sparkle International College</span></p></a>
+        </div>
+      </div>
+      <form class="reveal" id="reg">
+        <h3>طلب تسجيل مبدئي</h3>
+        <label>اسم الطالب<input name="name" required></label>
+        <label>رقم الهاتف<input name="phone" type="tel" required pattern="[0-9+\- ]{7,}"></label>
+        <label>القسم
+          <select name="track"><option>القسم الطبي</option><option>القسم الهندسي</option></select>
+        </label>
+        <button class="btn btn-gold" type="submit">إرسال عبر واتساب</button>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <img src="LOGO/Landscape/Landspace%20Vertical%20lockup.svg" alt="Sparkle International College">
+  <p>Illuminating the Path to University</p>
+  <p>© 2026 Sparkle International College — طرابلس، ليبيا</p>
+</footer>
+
+<!-- shortcut: assumes 093-4268756 is on WhatsApp, change number if not -->
+<a class="wa" href="https://wa.me/218934268756" target="_blank" rel="noopener" aria-label="تواصل عبر واتساب">💬</a>
+
+<script src="vendor/motion.js"></script>
+<script>
+const root=document.documentElement,$=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const header=$('#top'),nav=$('nav'),menuBtn=$('.menu-btn'),intro=$('#intro');
+if(!window.Motion)root.classList.remove('anim'); // library missing: show everything static
+const ANIM=root.classList.contains('anim');
+
+addEventListener('scroll',()=>header.classList.toggle('solid',scrollY>40));
+menuBtn.onclick=()=>{
+  const open=nav.classList.toggle('open');menuBtn.setAttribute('aria-expanded',open);
+  if(open&&ANIM){Motion.animate(nav,{opacity:[0,1],y:[-12,0]},{duration:.3});Motion.animate(nav.children,{opacity:[0,1],x:[20,0]},{delay:Motion.stagger(.06)})}
+};
+nav.onclick=e=>{if(e.target.tagName==='A'){nav.classList.remove('open');menuBtn.setAttribute('aria-expanded',false)}};
+
+if(!ANIM){intro.remove()}else{
+const {animate,scroll,inView,stagger,press}=Motion;
+
+/* ---------- 1. intro ---------- */
+function heroIn(){
+  animate(header,{y:[-100,0],opacity:[0,1]},{duration:.6,ease:'easeOut'});
+  animate('.hero .word',{opacity:[0,1],y:[30,0],filter:['blur(8px)','blur(0px)']},{delay:stagger(.12),duration:.7,ease:[.2,.7,.2,1]});
+  animate('.hero .fade:not(.emblem)',{opacity:[0,1],y:[20,0]},{delay:stagger(.15,{startDelay:.5}),duration:.6});
+  animate('.emblem',{opacity:[0,1],scale:[.4,1]},{type:'spring',bounce:.45,duration:1.1,delay:.3})
+    .then(()=>animate('.emblem',{y:[0,-14,0]},{duration:6,repeat:Infinity,ease:'easeInOut'}));
+}
+if(sessionStorage.introSeen){intro.remove();heroIn()}else{
+  sessionStorage.introSeen=1;
+  document.body.style.overflow='hidden';
+  // twinkling stars
+  for(let i=0;i<40;i++){const s=document.createElement('i');s.className='twinkle';s.style.cssText=`top:${Math.random()*100}%;left:${Math.random()*100}%`;intro.insertBefore(s,$('#intro .stage'))}
+  animate('#intro .twinkle',{opacity:[0,1,.2],scale:[.5,1.4,.8]},{duration:1.6,repeat:Infinity,repeatType:'reverse',delay:stagger(.05)});
+  // stroke-draw setup for every logo shape
+  const shapes=$$('#intro svg.stamp path, #intro svg.stamp polygon');
+  shapes.forEach(p=>{const L=p.getTotalLength();Object.assign(p.style,{stroke:'#f5c230',strokeWidth:1.2,strokeDasharray:L,strokeDashoffset:L,fillOpacity:0})});
+  $('#intro .tag').style.opacity=0;
+  const seq=animate([
+    [shapes,{strokeDashoffset:0},{duration:1.1,delay:stagger(.012),ease:'easeInOut'}],
+    [shapes,{fillOpacity:1,strokeOpacity:0},{duration:.5,at:'-.25'}],
+    ['#intro .shine',{backgroundPosition:['150% 0','-50% 0']},{duration:.8}],
+    ['#intro .tag',{opacity:[0,1],y:[15,0]},{duration:.5,at:'-.6'}]
+  ]);
+  let closed=false;
+  async function closeIntro(){
+    if(closed)return;closed=true;seq.complete();
+    await animate('#intro .stage',{opacity:0,scale:.92},{duration:.3});
+    animate('#intro .top',{y:'-100%'},{duration:.8,ease:[.7,0,.2,1]});
+    animate('#intro .bottom',{y:'100%'},{duration:.8,ease:[.7,0,.2,1]});
+    setTimeout(heroIn,250);
+    await new Promise(r=>setTimeout(r,820));
+    intro.remove();document.body.style.overflow='';
+  }
+  seq.then(()=>setTimeout(closeIntro,400));
+  $('#skip').onclick=closeIntro;
+}
+
+/* ---------- 2. scroll ---------- */
+scroll(animate('#progress',{scaleX:[0,1]},{ease:'linear'}));
+const hero=$('.hero'),heroOpts={target:hero,offset:['start start','end start']};
+scroll(animate(hero,{backgroundPositionY:['50%','90%']},{ease:'linear'}),heroOpts);
+scroll(animate('.hero .wrap > div:first-child',{y:[0,140],opacity:[1,.2]},{ease:'linear'}),heroOpts);
+scroll(animate('.emblem img',{scale:[1,.6],opacity:[1,0]},{ease:'linear'}),heroOpts);
+
+// cards enter one after another
+$$('.cards').forEach(c=>inView(c,()=>{animate(c.querySelectorAll('.card'),{opacity:[0,1],y:[60,0]},{delay:stagger(.1),duration:.7,ease:[.2,.7,.2,1]})},{amount:.2}));
+// other blocks: picture from its side, text from the other, rest from below
+inView('.reveal:not(.card)',el=>{
+  const x=el.classList.contains('pic')?80:el.parentElement.closest('.about')?-80:0;
+  animate(el,{opacity:[0,1],x:[x,0],y:[x?0:40,0]},{duration:.9,ease:[.2,.7,.2,1]});
+},{amount:.2});
+// golden wing dividers draw themselves
+$$('.wing path').forEach(p=>{p.setAttribute('pathLength',1);p.style.strokeDasharray=1;p.style.strokeDashoffset=1;
+  inView(p,()=>{animate(p,{strokeDashoffset:0},{duration:1.2,ease:'easeInOut'})})});
+// follower counter
+const counter=$('[data-count]');
+inView(counter,()=>{animate(0,+counter.dataset.count,{duration:2,ease:'easeOut',onUpdate:v=>counter.textContent=Math.round(v)+'+'})});
+
+/* ---------- 3. interaction ---------- */
+const fine=matchMedia('(pointer:fine)').matches; // tilt/magnet only for mouse users
+if(fine){
+  $$('.card').forEach(c=>{
+    c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),px=(e.clientX-r.left)/r.width-.5,py=(e.clientY-r.top)/r.height-.5;
+      animate(c,{rotateY:px*10,rotateX:-py*10,y:-8},{duration:.3})});
+    c.addEventListener('pointerleave',()=>animate(c,{rotateY:0,rotateX:0,y:0},{type:'spring',bounce:.3}));
+  });
+  $$('.btn-gold').forEach(b=>{
+    b.addEventListener('pointermove',e=>{const r=b.getBoundingClientRect();
+      animate(b,{x:(e.clientX-r.left-r.width/2)*.25,y:(e.clientY-r.top-r.height/2)*.35},{duration:.2})});
+    b.addEventListener('pointerleave',()=>animate(b,{x:0,y:0},{type:'spring',bounce:.5}));
+  });
+}
+press('.btn',el=>{animate(el,{scale:.94},{duration:.1});return()=>animate(el,{scale:1},{type:'spring',bounce:.5})});
+animate('.wa',{scale:[1,1.15,1,1.1,1]},{duration:1,repeat:Infinity,repeatDelay:3});
+}
+
+// الطلب يُرسل كرسالة واتساب للمدرسة، فلا حاجة لخادم
+document.getElementById('reg').onsubmit=e=>{
+  e.preventDefault();const f=new FormData(e.target);
+  const msg=`طلب تسجيل مبدئي\nالاسم: ${f.get('name')}\nالهاتف: ${f.get('phone')}\nالقسم: ${f.get('track')}`;
+  open('https://wa.me/218934268756?text='+encodeURIComponent(msg),'_blank');
+};
+</script>
+</body>
+</html>
