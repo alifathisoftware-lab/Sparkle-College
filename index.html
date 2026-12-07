@@ -726,7 +726,7 @@ function heroIn(){
 }
 if(sessionStorage.introSeen||LITE){intro.remove();heroIn()}else{
   sessionStorage.introSeen=1;document.body.style.overflow='hidden';
-  const off=$('#intro svg.official'),[gTitle,gEmb,gTag]=off.querySelectorAll(':scope > g > g'),running=[],play=a=>(running.push(a),a);
+  const off=$('#intro svg.official'),[gTitle,gEmb,gTag]=[...off.querySelectorAll('g')].filter(g=>!g.querySelector('g')),running=[],play=a=>(running.push(a),a);
   const emb=[...gEmb.children],title=[...gTitle.children],tag=[...gTag.children];
   // outline every official shape in its own colour, hidden until drawn
   [...emb,...title].forEach(s=>{const l=s.getTotalLength();Object.assign(s.style,{stroke:getComputedStyle(s).fill,strokeWidth:1.6,strokeDasharray:l,strokeDashoffset:l,fillOpacity:0})});
