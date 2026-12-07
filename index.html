@@ -11,12 +11,14 @@
 if(!matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('anim');
 // language: saved choice, else Arabic
 const LANG=localStorage.lang==='en'?'en':'ar';
+// slow network or data saver: skip the intro and draw fewer stars (not reported by Safari, which gets the full version)
+const NET=navigator.connection,LITE=!!NET&&(NET.saveData||/2g|3g/.test(NET.effectiveType||''));
 if(LANG==='en'){document.documentElement.lang='en';document.documentElement.dir='ltr'}
 </script>
 <style>
-@font-face{font-family:Lama;src:url("Fonts/Lama%20Sans/ArbFONTS-LamaSans-Regular.ttf");font-weight:400}
-@font-face{font-family:Lama;src:url("Fonts/Lama%20Sans/ArbFONTS-LamaSans-Bold.ttf");font-weight:700}
-@font-face{font-family:Lama;src:url("Fonts/Lama%20Sans/ArbFONTS-LamaSans-Black.ttf");font-weight:900}
+@font-face{font-family:Lama;src:url("Fonts/Lama%20Sans/ArbFONTS-LamaSans-Regular.ttf");font-weight:400;font-display:swap}
+@font-face{font-family:Lama;src:url("Fonts/Lama%20Sans/ArbFONTS-LamaSans-Bold.ttf");font-weight:700;font-display:swap}
+@font-face{font-family:Lama;src:url("Fonts/Lama%20Sans/ArbFONTS-LamaSans-Black.ttf");font-weight:900;font-display:swap}
 :root{--purple:#87509b;--violet:#c072db;--gold:#ddac17;--gold-l:#f5c230;--night:#05020a;
   --gold-grad:linear-gradient(90deg,#ddac17,#fffa8a,#ecc440,#ddac17);--mute:#b9a9c4}
 *{box-sizing:border-box;margin:0;padding:0}
@@ -87,8 +89,6 @@ html.anim .cap{position:absolute;inset:50% 0 auto;transform:translateY(-50%);opa
 
 /* 2 path */
 .path-stage{width:100%}
-.path-bg{position:absolute;inset:0;background:url("Facebook/Facebook%20Cover.jpg") center/cover;opacity:.1;filter:grayscale(1) blur(3px);
-  mask-image:radial-gradient(ellipse at center,#000 20%,transparent 70%)}
 .path-head{position:absolute;top:11vh;inset-inline:0;text-align:center;z-index:4;pointer-events:none;padding:0 6vw}
 .path-head h2{font-size:clamp(1.5rem,3vw,2.5rem);margin-top:2px}
 .planets{position:absolute;inset:27vh 5vw 12vh;display:flex;justify-content:space-around;align-items:center}
@@ -299,7 +299,6 @@ html:not(.anim) .path-head{position:static;margin:0 auto 30px}
   <!-- 2 -->
   <section class="scene tall-3" id="ch2" data-title="الطريق">
     <div class="stage path-stage">
-      <div class="path-bg"></div>
       <div class="path-head">
         <span class="kicker">Illuminating the Path</span>
         <h2>طريقٌ واضح من الصف 12 <span class="gold">إلى الجامعة</span></h2>
@@ -513,7 +512,7 @@ $('#reg').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
 const cv=$('#sky'),ctx=cv.getContext('2d');let W,H,stars=[],warp=0;
 const COLORS=['#ffffff','#ffffff','#fff3c4','#f5c230','#e3b8f2'];
 function resize(){W=cv.width=innerWidth*devicePixelRatio;H=cv.height=innerHeight*devicePixelRatio;
-  stars=Array.from({length:Math.min(1400,(innerWidth*innerHeight)/1100)},()=>({f:Math.random()<.06,x:(Math.random()-.5)*W*2,y:(Math.random()-.5)*H*2,z:Math.random()*W,c:COLORS[Math.random()*COLORS.length|0],t:Math.random()*6}))}
+  stars=Array.from({length:Math.min(LITE?300:1400,(innerWidth*innerHeight)/1100)},()=>({f:Math.random()<.06,x:(Math.random()-.5)*W*2,y:(Math.random()-.5)*H*2,z:Math.random()*W,c:COLORS[Math.random()*COLORS.length|0],t:Math.random()*6}))}
 function draw(dt){
   ctx.clearRect(0,0,W,H);
   const speed=ANIM?(.4+warp*28)*dt:0;
@@ -583,7 +582,7 @@ function render(d){
   planets.forEach((p,i)=>p.classList.toggle('lit',d>=fr[i]-.01));
 }
 layoutMap();addEventListener('resize',layoutMap);addEventListener('load',layoutMap);
-sc('#ch2',p=>{target=seg(p,.05,.85);$('.path-bg').style.transform=`scale(${1.05+p*.2})`});
+sc('#ch2',p=>{target=seg(p,.05,.85)});
 // ease toward the scroll position so the comet glides instead of jumping
 (function glide(){if(Math.abs(target-cur)>.0005){cur+=(target-cur)*.12;render(cur)}requestAnimationFrame(glide)})();
 
@@ -619,7 +618,7 @@ function heroIn(){
   animate('#timeline',{opacity:[0,1]},{duration:.8,delay:.4});
   animate('.hero > *',{opacity:[0,1],y:[30,0],filter:['blur(10px)','blur(0px)']},{delay:stagger(.18),duration:1});
 }
-if(sessionStorage.introSeen){intro.remove();heroIn()}else{
+if(sessionStorage.introSeen||LITE){intro.remove();heroIn()}else{
   sessionStorage.introSeen=1;document.body.style.overflow='hidden';
   const emb=$('#intro .emb'),tip=$('#intro .tip'),parts=[...emb.querySelectorAll('.parts path')],running=[];
   const play=a=>(running.push(a),a);
