@@ -67,7 +67,7 @@ header img{height:42px}
 .scene{position:relative}
 .stage{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
 /* scroll length of each scene (shorter = faster journey) */
-html.anim #ch0{height:150vh}html.anim #ch1{height:200vh}html.anim #ch2{height:200vh}html.anim #ch3{height:160vh}html.anim #ch4{height:280vh}html.anim #ch5{height:150vh}
+html.anim #ch0{height:115vh}html.anim #ch1{height:140vh}html.anim #ch2{height:140vh}html.anim #ch3{height:125vh}html.anim #ch4{height:190vh}html.anim #ch5{height:115vh}
 .kicker{display:inline-flex;align-items:center;gap:10px;color:var(--gold-l);font-weight:700;letter-spacing:.5px;font-size:.95rem}
 .kicker::before{content:"";width:28px;height:1px;background:currentColor}
 h1,h2{font-weight:900;line-height:1.25}
@@ -175,7 +175,7 @@ footer{text-align:center;color:#ffffff80;padding:30px 0 70px;font-size:.85rem}
 #intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center}
 #intro .stage-i{display:grid;justify-items:center}
 #intro svg.official{width:min(680px,88vw);height:auto;overflow:visible}
-#intro .spark{position:fixed}
+#intro canvas.ic{position:absolute;inset:0;width:100%;height:100%}
 /* hero waits hidden behind the intro so the page does not appear twice */
 html.anim header,html.anim #timeline,html.anim .hero>*{opacity:0}
 #intro .emb{width:min(190px,42vw);overflow:visible}
@@ -231,7 +231,7 @@ html:not(.anim) .path-head{position:static;margin:0 auto 30px}
 <body>
 
 <div id="intro" aria-hidden="true">
-  <i class="spark"></i>
+  <canvas class="ic"></canvas>
   <div class="stage-i">
     <svg class="official" role="img" aria-label="Sparkle College" id="Layer_2" data-name="Layer 2" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 749.64 267.58">
   <defs>
@@ -727,24 +727,32 @@ function heroIn(){
 if(sessionStorage.introSeen||LITE){intro.remove();heroIn()}else{
   sessionStorage.introSeen=1;document.body.style.overflow='hidden';
   const off=$('#intro svg.official'),[gTitle,gEmb,gTag]=[...off.querySelectorAll('g')].filter(g=>!g.querySelector('g')),running=[],play=a=>(running.push(a),a);
-  const emb=[...gEmb.children],title=[...gTitle.children],tag=[...gTag.children];
-  // outline every official shape in its own colour, hidden until drawn
-  [...emb,...title].forEach(s=>{const l=s.getTotalLength();Object.assign(s.style,{stroke:getComputedStyle(s).fill,strokeWidth:1.6,strokeDasharray:l,strokeDashoffset:l,fillOpacity:0})});
-  tag.forEach(t=>t.style.opacity=0);
-  const eb=gEmb.getBoundingClientRect(),sp=$('#intro .spark');sp.style.left=eb.left+eb.width/2+'px';sp.style.top=eb.top+eb.height/2+'px';
+  const title=[...gTitle.children],tag=[...gTag.children],cv=$('#intro canvas.ic'),cx=cv.getContext('2d'),D=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;
+  cv.width=W*D;cv.height=H*D;cx.scale(D,D);
   let closed=false;
   const run=(async()=>{
-    await play(animate(sp,{scale:[0,1.8,1],opacity:[0,1]},{duration:.4,ease:'easeOut'}));
-    play(animate(sp,{scale:[1,40],opacity:[1,0]},{duration:.5,ease:'easeIn'}));
-    play(animate(off,{filter:['drop-shadow(0 0 0px #f5c230)','drop-shadow(0 0 16px #f5c230)']},{duration:.8}));
-    await play(animate(emb,{strokeDashoffset:0},{duration:.85,delay:stagger(.06),ease:[.65,0,.35,1]}));
-    // emblem ignites: fills in with a bright flash
-    play(animate(emb,{fillOpacity:1,strokeOpacity:0},{duration:.3,delay:stagger(.025)}));
-    await play(animate(off,{filter:['drop-shadow(0 0 40px #fff) brightness(1.9)','drop-shadow(0 0 14px #f5c23099) brightness(1)']},{duration:.6}));
-    await play(animate(title,{strokeDashoffset:0},{duration:.5,delay:stagger(.04),ease:'easeOut'}));
-    play(animate(title,{fillOpacity:1,strokeOpacity:0},{duration:.3,delay:stagger(.02)}));
-    await play(animate(tag,{opacity:[0,1]},{duration:.3,delay:stagger(.02)}));
-    await new Promise(r=>setTimeout(r,700));
+    // sample the official logo's emblem pixels: each one becomes a star's destination
+    const r=off.getBoundingClientRect(),er=gEmb.getBoundingClientRect(),img=new Image();
+    img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(new XMLSerializer().serializeToString(off));
+    off.style.opacity=0;[...title,...tag].forEach(s=>s.style.opacity=0);
+    await img.decode();
+    const oc=document.createElement('canvas'),ox=oc.getContext('2d',{willReadFrequently:true});oc.width=r.width;oc.height=r.height;ox.drawImage(img,0,0,r.width,r.height);
+    const px=ox.getImageData(0,0,oc.width,oc.height).data,step=W<700?3:4,stars=[];
+    for(let y=0;y<oc.height;y+=step)for(let x=0;x<oc.width;x+=step){const i=(y*oc.width+x)*4,X=x+r.left;
+      if(px[i+3]>140&&X>=er.left-2&&X<=er.right+2){const a=Math.random()*6.283,d=Math.max(W,H)*(.6+Math.random()*.6);
+        stars.push({tx:X,ty:y+r.top,sx:W/2+Math.cos(a)*d,sy:H/2+Math.sin(a)*d,c:`rgb(${px[i]},${px[i+1]},${px[i+2]})`,dl:Math.random()*.5})}}
+    // stars fly in from deep space, leaving light trails
+    const T=1.7;await new Promise(done=>{const t0=performance.now();(function f(now){if(closed)return done();
+      const t=(now-t0)/1000;cx.globalCompositeOperation='source-over';cx.fillStyle='rgba(0,0,0,.22)';cx.fillRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+      for(const s of stars){const p=Math.min(1,Math.max(0,(t-s.dl)/(T-.5))),e=1-Math.pow(1-p,4);cx.fillStyle=p<1?'#fff':s.c;
+        cx.fillRect(s.sx+(s.tx-s.sx)*e-.9,s.sy+(s.ty-s.sy)*e-.9,p<1?1.8:step*.8,p<1?1.8:step*.8)}
+      t<T+.15?requestAnimationFrame(f):done()})(performance.now())});
+    // flash: the formed star-emblem ignites into the real logo
+    play(animate(cv,{opacity:[1,0]},{duration:.5}));
+    await play(animate(off,{opacity:[0,1],filter:['brightness(3) drop-shadow(0 0 40px #fff)','brightness(1) drop-shadow(0 0 12px #f5c23066)']},{duration:.7,ease:'easeOut'}));
+    play(animate(title,{opacity:[0,1]},{duration:.35,delay:stagger(.05)}));
+    await play(animate(tag,{opacity:[0,1]},{duration:.3,delay:stagger(.015,{start:.5})}));
+    await new Promise(r=>setTimeout(r,800));
   })();
   async function closeIntro(){if(closed)return;closed=true;running.forEach(a=>a.complete());warp=1.2;
     heroIn(); // hero animates in behind the leaving intro: one continuous reveal
