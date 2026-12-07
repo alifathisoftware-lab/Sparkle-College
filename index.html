@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Sparkle International College | رحلتك إلى الجامعة</title>
+<title>Sparkle International College | طريقك إلى الجامعة</title>
 <meta name="description" content="مدرسة سباركل الثانوية الدولية - طرابلس، ليبيا. برنامج A-Level الدولي بقسميه الطبي والهندسي.">
 <link rel="icon" href="LOGO/Stamp/Stemp%20Vertical%20lockup.png">
 <script>
@@ -174,6 +174,10 @@ footer{text-align:center;color:#ffffff80;padding:30px 0 70px;font-size:.85rem}
 /* ---------- intro ---------- */
 #intro{position:fixed;inset:0;z-index:100;background:#000;display:grid;place-items:center}
 #intro .stage-i{display:grid;justify-items:center}
+#intro svg.official{width:min(680px,88vw);height:auto;overflow:visible}
+#intro .spark{position:fixed}
+/* hero waits hidden behind the intro so the page does not appear twice */
+html.anim header,html.anim #timeline,html.anim .hero>*{opacity:0}
 #intro .emb{width:min(190px,42vw);overflow:visible}
 #intro .name{width:min(620px,88vw);overflow:visible}
 #intro .parts path{stroke-linejoin:round;stroke-linecap:round}
@@ -228,31 +232,7 @@ html:not(.anim) .path-head{position:static;margin:0 auto 30px}
 
 <div id="intro" aria-hidden="true">
   <i class="spark"></i>
-  <div class="stage-i">
-    <svg class="emb" viewBox="0 0 200 260" aria-hidden="true">
-      <defs>
-        <linearGradient id="lgi-gold" x1="0" x2="1"><stop offset="0" stop-color="#f5c230"/><stop offset=".45" stop-color="#fffa8a"/><stop offset=".7" stop-color="#ddac17"/><stop offset="1" stop-color="#ffff95"/></linearGradient>
-        <linearGradient id="lgi-vio" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#87509b"/><stop offset="1" stop-color="#c072db"/></linearGradient>
-      </defs>
-      <g class="parts">
-        <path class="gs" d="M62,72 L52,32 L80,50 L100,16 L120,50 L148,32 L138,72 Z"/>
-        <path class="gf" d="M38,84 L162,84 L152,95 L110,95 L100,106 L90,95 L48,95 Z"/>
-        <path class="vs" d="M100,138 C88,118 58,116 58,138 C58,160 88,158 100,138 C112,118 142,116 142,138 C142,160 112,158 100,138 Z"/>
-        <path class="vf" d="M100,160 l6,6 l-6,6 l-6,-6 Z"/>
-        <path class="gf" d="M100,174 l7,8 l-7,8 l-7,-8 Z"/>
-        <path class="gf" d="M76,190 l12,-10 l8,6 l-12,10 Z"/>
-        <path class="gf" d="M124,190 l-12,-10 l-8,6 l12,10 Z"/>
-        <path class="vf" d="M100,230 C86,210 62,200 30,198 L30,184 C62,186 86,196 100,210 C114,196 138,186 170,184 L170,198 C138,200 114,210 100,230 Z"/>
-        <path class="vf" d="M100,236 l5,6 l-5,6 l-5,-6 Z"/>
-      </g>
-      <circle class="tip" r="3.5"/>
-    </svg>
-    <svg class="name" viewBox="0 0 600 130" role="img" aria-label="Sparkle College">
-      <text class="nm" x="300" y="66" text-anchor="middle">Sparkle College</text>
-      <text class="tg" x="300" y="112" text-anchor="middle">Illuminating <tspan fill="#f5c230">the Path</tspan> to University</text>
-    </svg>
-  </div>
-  <button id="skip" type="button">تخطّي</button>
+ type="button">تخطّي</button>
 </div>
 
 <canvas id="sky" aria-hidden="true"></canvas>
@@ -263,69 +243,69 @@ html:not(.anim) .path-head{position:static;margin:0 auto 30px}
   <a href="#ch0"><img src="LOGO/Landscape/Landspace%20Vertical%20lockup.svg" alt="Sparkle International College"></a>
   <div class="h-actions">
     <button class="lang" id="lang" type="button" aria-label="English / العربية">EN</button>
-    <a class="cta" href="#ch6">ابدأ رحلتك</a>
+    <a class="cta" href="#ch6">التسجيل</a>
   </div>
 </header>
 
 <nav id="timeline" aria-label="فصول الرحلة">
-  <div class="now"><b>01</b><span>البداية</span></div>
+  <div class="now"><b>01</b><span>المقدمة</span></div>
   <div class="bar"><div class="fill"></div></div>
 </nav>
 
 <main>
   <!-- 0 -->
-  <section class="scene tall-2" id="ch0" data-title="البداية">
+  <section class="scene tall-2" id="ch0" data-title="المقدمة">
     <div class="stage">
       <div class="hero">
-        <span class="kicker">International A-Level School · طرابلس</span>
-        <h1>رحلتك إلى الجامعة<br><span class="gold">تبدأ بشرارة</span></h1>
-        <p>مدرسة سباركل الثانوية الدولية، أُنشئت خصيصًا لمرحلة A-Level الدولية بقسميها الطبي والهندسي.</p>
+        <span class="kicker">مدرسة دولية لمرحلة A-Level · طرابلس</span>
+        <h1>طريقك إلى الجامعة<br><span class="gold">يبدأ من هنا</span></h1>
+        <p>مدرسة سباركل الثانوية الدولية مؤسسة تعليمية متخصصة في برنامج A-Level الدولي، تُعِدّ طلابها للالتحاق بكليات الطب والهندسة في ليبيا وخارجها.</p>
       </div>
-      <div class="scroll-hint"><div class="mouse"></div>مرّر لتبدأ الرحلة</div>
+      <div class="scroll-hint"><div class="mouse"></div>مرّر للمتابعة</div>
     </div>
   </section>
 
   <!-- 1 -->
-  <section class="scene tall-3" id="ch1" data-title="الشرارة">
+  <section class="scene tall-3" id="ch1" data-title="الرؤية">
     <div class="stage">
       <i class="spark-core"></i>
       <div class="captions">
-        <p class="cap">كل نجمٍ في السماء<br><span class="gold">كان يومًا شرارة.</span></p>
-        <p class="cap">وكل حلمٍ كبير<br><span class="violet">يحتاج من يُنير طريقه.</span></p>
-        <p class="cap"><span class="gold">Sparkle</span><small>نحن الضوء الذي يرافقك في آخر خطوتين قبل الجامعة</small></p>
+        <p class="cap">كل إنجازٍ عظيم<br><span class="gold">يبدأ بشرارة.</span></p>
+        <p class="cap">وكل طموحٍ<br><span class="violet">يستحق من يُنير طريقه.</span></p>
+        <p class="cap"><span class="gold">Sparkle</span><small>نرافق طلابنا في المرحلة الحاسمة التي تسبق الجامعة</small></p>
       </div>
     </div>
   </section>
 
   <!-- 2 -->
-  <section class="scene tall-3" id="ch2" data-title="الطريق">
+  <section class="scene tall-3" id="ch2" data-title="المراحل">
     <div class="stage path-stage">
       <div class="path-head">
         <span class="kicker">Illuminating the Path</span>
-        <h2>طريقٌ واضح من الصف 12 <span class="gold">إلى الجامعة</span></h2>
+        <h2>مسارٌ أكاديمي واضح من الصف الثاني عشر <span class="gold">حتى الجامعة</span></h2>
       </div>
       <div class="planets">
         <svg class="link" aria-hidden="true"><line class="l-base"/><line class="l-fill"/></svg>
         <i class="comet" aria-hidden="true"></i>
-        <div class="planet p1"><div class="orb"></div><small>المحطة الأولى</small><h3>الصف الثاني عشر</h3><p>AS Level: بناء الأساس العلمي بمنهج دولي.</p></div>
-        <div class="planet p2"><div class="orb"></div><small>المحطة الثانية</small><h3>الصف الثالث عشر</h3><p>A2 Level: التعمّق والتحضير للامتحانات الدولية.</p></div>
-        <div class="planet p3"><div class="orb"><i></i></div><small>الوجهة</small><h3 class="gold">الجامعة</h3><p>كليات الطب والهندسة، في ليبيا وحول العالم.</p></div>
+        <div class="planet p1"><div class="orb"></div><small>المرحلة الأولى</small><h3>الصف الثاني عشر</h3><p>AS Level: بناء أساس علمي متين وفق منهج دولي معتمد.</p></div>
+        <div class="planet p2"><div class="orb"></div><small>المرحلة الثانية</small><h3>الصف الثالث عشر</h3><p>A2 Level: تعميق المعرفة والاستعداد للامتحانات الدولية.</p></div>
+        <div class="planet p3"><div class="orb"><i></i></div><small>الهدف</small><h3 class="gold">الجامعة</h3><p>القبول في كليات الطب والهندسة داخل ليبيا وخارجها.</p></div>
       </div>
     </div>
   </section>
 
   <!-- 3 -->
-  <section class="scene tall-2" id="ch3" data-title="المدارات">
+  <section class="scene tall-2" id="ch3" data-title="التخصصات">
     <div class="stage">
       <div class="tracks">
-        <div class="head"><span class="kicker">مداران</span><h2>اختر <span class="gold">مدارك</span></h2></div>
+        <div class="head"><span class="kicker">المسارات الأكاديمية</span><h2>اختر <span class="gold">مسارك الأكاديمي</span></h2></div>
         <div class="track">
           <svg class="con" viewBox="0 0 200 200" aria-hidden="true">
             <path class="ln" pathLength="1" d="M100 175 L35 112 L28 62 L58 32 L100 58 L142 32 L172 62 L165 112 Z M40 95 L80 95 L92 70 L108 125 L120 95 L160 95"/>
             <g><circle cx="100" cy="175" r="3"/><circle cx="35" cy="112" r="2.5"/><circle cx="28" cy="62" r="3"/><circle cx="58" cy="32" r="2.5"/><circle cx="100" cy="58" r="3.5"/><circle cx="142" cy="32" r="2.5"/><circle cx="172" cy="62" r="3"/><circle cx="165" cy="112" r="2.5"/><circle cx="92" cy="70" r="2"/><circle cx="108" cy="125" r="2"/></g>
           </svg>
-          <h3>القسم الطبي</h3>
-          <p>للطامحين إلى الطب وطب الأسنان والصيدلة والعلوم الصحية.</p>
+          <h3>المسار الطبي</h3>
+          <p>مُصمَّم للطلاب الراغبين في دراسة الطب وطب الأسنان والصيدلة والعلوم الصحية.</p>
           <div class="subjects"><span>Biology</span><span>Chemistry</span><span>Physics</span><span>Mathematics</span></div>
         </div>
         <div class="track">
@@ -333,8 +313,8 @@ html:not(.anim) .path-head{position:static;margin:0 auto 30px}
             <path class="ln" pathLength="1" d="M20 160 L60 80 L100 160 L140 80 L180 160 Z M60 80 L140 80 M100 160 L100 30 M60 80 L100 30 L140 80"/>
             <g><circle cx="20" cy="160" r="3"/><circle cx="60" cy="80" r="3"/><circle cx="100" cy="160" r="3.5"/><circle cx="140" cy="80" r="3"/><circle cx="180" cy="160" r="3"/><circle cx="100" cy="30" r="3.5"/></g>
           </svg>
-          <h3>القسم الهندسي</h3>
-          <p>أساس قوي في الرياضيات والفيزياء لكليات الهندسة وتقنية المعلومات.</p>
+          <h3>المسار الهندسي</h3>
+          <p>أساس متين في الرياضيات والفيزياء للالتحاق بكليات الهندسة وتقنية المعلومات.</p>
           <div class="subjects"><span>Mathematics</span><span>Further Math</span><span>Physics</span><span>Chemistry</span></div>
         </div>
       </div>
@@ -346,19 +326,19 @@ html:not(.anim) .path-head{position:static;margin:0 auto 30px}
     <div class="stage">
       <div class="hz">
         <div class="hz-track">
-          <div class="panel intro-panel"><span class="kicker">لماذا سباركل؟</span><h2>أربعة أسباب<br><span class="gold">تجعل الطريق أقصر</span></h2></div>
+          <div class="panel intro-panel"><span class="kicker">لماذا سباركل؟</span><h2>أربع ركائز<br><span class="gold">لتميّز طلابنا</span></h2></div>
           <div class="panel"><span class="num">01</span>
             <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>
-            <h3>شهادة دولية</h3><p>شهادة A-Level معترف بها في جامعات ليبيا والعالم.</p></div>
+            <h3>شهادة دولية معتمدة</h3><p>شهادة A-Level معترف بها لدى الجامعات في ليبيا وحول العالم.</p></div>
           <div class="panel"><span class="num">02</span>
             <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="7" r="4"/><path d="M4 21c0-4.4 3.6-8 8-8s8 3.6 8 8"/></svg>
-            <h3>كادر متميز</h3><p>معلمون بكفاءة وخبرة ومهنية عالية.</p></div>
+            <h3>هيئة تدريس متميزة</h3><p>نخبة من المعلمين ذوي الكفاءة والخبرة العالية.</p></div>
           <div class="panel"><span class="num">03</span>
             <svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></svg>
-            <h3>تخصص واحد</h3><p>نركّز على A-Level فقط، لذلك نتقنه.</p></div>
+            <h3>تخصص وتركيز</h3><p>نُكرّس جهودنا لبرنامج A-Level وحده، لنقدّمه بأعلى مستوى.</p></div>
           <div class="panel"><span class="num">04</span>
             <svg class="i" viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6.1.7-4.5 4.2 1.2 6L12 16.6 6.6 19.5l1.2-6-4.5-4.2 6.1-.7z"/></svg>
-            <h3>متابعة فردية</h3><p>نرافق كل طالب حتى يوم الامتحان.</p></div>
+            <h3>متابعة أكاديمية فردية</h3><p>نتابع تقدّم كل طالب حتى يوم الامتحان.</p></div>
         </div>
       </div>
     </div>
@@ -372,7 +352,7 @@ html:not(.anim) .path-head{position:static;margin:0 auto 30px}
   </section>
 
   <!-- 6 -->
-  <section class="dest" id="ch6" data-title="الوجهة">
+  <section class="dest" id="ch6" data-title="الهدف">
     <div class="top">
       <div class="dest-logo"><svg class="logo" viewBox="0 0 240 240" role="img" aria-label="Sparkle College">
       <defs>
@@ -397,8 +377,8 @@ html:not(.anim) .path-head{position:static;margin:0 auto 30px}
       </g>
     </svg></div>
       <h2>المستقبل <span class="gold">يبدأ هنا</span></h2>
-      <p>انضم إلى سباركل، وابدأ آخر خطوتين قبل الجامعة.</p>
-      <a class="cta" href="#reg">سجّل الآن</a>
+      <p>انضم إلى سباركل، وابدأ المرحلة الأهم في مسيرتك نحو الجامعة.</p>
+      <a class="cta" href="#reg">قدّم طلب التسجيل</a>
     </div>
     <div class="grid">
       <div class="contact-list">
@@ -411,8 +391,8 @@ html:not(.anim) .path-head{position:static;margin:0 auto 30px}
         <h3>طلب تسجيل مبدئي</h3>
         <label>اسم الطالب<input name="name" required autocomplete="name"></label>
         <label>رقم الهاتف<input name="phone" type="tel" required pattern="[0-9+\- ]{7,}" autocomplete="tel"></label>
-        <label>القسم<select name="track"><option>القسم الطبي</option><option>القسم الهندسي</option></select></label>
-        <button class="cta" type="submit">إرسال عبر واتساب</button>
+        <label>المسار<select name="track"><option>المسار الطبي</option><option>المسار الهندسي</option></select></label>
+        <button class="cta" type="submit">إرسال الطلب عبر واتساب</button>
       </form>
     </div>
     <footer dir="ltr">© 2026 Sparkle International College · Illuminating the Path to University</footer>
@@ -428,69 +408,69 @@ document.querySelectorAll('svg.logo textPath').forEach(tp=>{let gold=false;
   tp.innerHTML=[...tp.dataset.t].map(c=>{if(c==='|'){gold=!gold;return''}return `<tspan${gold?' fill="#f5c230"':''}>${c===' '?'&#160;':c}</tspan>`}).join('')});
 /* ---------- language ---------- */
 const EN={"تخطّي":"Skip",
-"ابدأ رحلتك":"Start your journey",
-"البداية":"The Beginning",
-"International A-Level School · طرابلس":"International A-Level School · Tripoli",
-"رحلتك إلى الجامعة":"Your journey to university",
-"تبدأ بشرارة":"starts with a spark",
-"مدرسة سباركل الثانوية الدولية، أُنشئت خصيصًا لمرحلة A-Level الدولية بقسميها الطبي والهندسي.":"Sparkle International College was built specifically for the international A-Level stage, with Medical and Engineering tracks.",
-"مرّر لتبدأ الرحلة":"Scroll to begin",
-"كل نجمٍ في السماء":"Every star in the sky",
-"كان يومًا شرارة.":"was once a spark.",
-"وكل حلمٍ كبير":"And every big dream",
-"يحتاج من يُنير طريقه.":"needs someone to light its path.",
-"نحن الضوء الذي يرافقك في آخر خطوتين قبل الجامعة":"We are the light beside you for the last two steps before university",
-"طريقٌ واضح من الصف 12":"A clear path from Grade 12",
-"إلى الجامعة":"to university",
-"المحطة الأولى":"First stop",
 "الصف الثاني عشر":"Grade 12",
-"AS Level: بناء الأساس العلمي بمنهج دولي.":"AS Level: building a solid scientific foundation with an international curriculum.",
-"المحطة الثانية":"Second stop",
 "الصف الثالث عشر":"Grade 13",
-"A2 Level: التعمّق والتحضير للامتحانات الدولية.":"A2 Level: going deeper and preparing for the international exams.",
-"الوجهة":"Destination",
 "الجامعة":"University",
-"كليات الطب والهندسة، في ليبيا وحول العالم.":"Medicine and Engineering faculties, in Libya and around the world.",
-"مداران":"Two orbits",
 "اختر":"Choose",
-"مدارك":"your orbit",
-"القسم الطبي":"Medical Track",
-"للطامحين إلى الطب وطب الأسنان والصيدلة والعلوم الصحية.":"For students aiming at medicine, dentistry, pharmacy and health sciences.",
-"القسم الهندسي":"Engineering Track",
-"أساس قوي في الرياضيات والفيزياء لكليات الهندسة وتقنية المعلومات.":"A strong base in mathematics and physics for engineering and IT faculties.",
 "لماذا سباركل؟":"Why Sparkle?",
-"أربعة أسباب":"Four reasons",
-"تجعل الطريق أقصر":"that make the path shorter",
-"شهادة دولية":"International certificate",
-"شهادة A-Level معترف بها في جامعات ليبيا والعالم.":"An A-Level certificate recognised by universities in Libya and worldwide.",
-"كادر متميز":"Outstanding teachers",
-"معلمون بكفاءة وخبرة ومهنية عالية.":"Qualified, experienced and highly professional teachers.",
-"تخصص واحد":"One focus",
-"نركّز على A-Level فقط، لذلك نتقنه.":"We focus only on A-Level, so we master it.",
-"متابعة فردية":"Personal follow-up",
-"نرافق كل طالب حتى يوم الامتحان.":"We stay with every student until exam day.",
 "\"الرياضيات هي، بطريقتها الخاصة، شعر الأفكار المنطقية.\"":"\"Mathematics is, in its own way, the poetry of logical ideas.\"",
 "المستقبل":"The future",
 "يبدأ هنا":"starts here",
-"انضم إلى سباركل، وابدأ آخر خطوتين قبل الجامعة.":"Join Sparkle and take the last two steps before university.",
-"سجّل الآن":"Register now",
 "الهاتف":"Phone",
 "البريد الإلكتروني":"Email",
 "العنوان":"Address",
 "طرابلس، ليبيا":"Tripoli, Libya",
 "فيسبوك":"Facebook",
-"طلب تسجيل مبدئي":"Pre-registration request",
 "اسم الطالب":"Student name",
 "رقم الهاتف":"Phone number",
-"القسم":"Track",
-"إرسال عبر واتساب":"Send via WhatsApp",
 "فصول الرحلة":"Journey chapters",
-"الشرارة":"The Spark",
-"الطريق":"The Path",
-"المدارات":"The Orbits",
 "لماذا سباركل":"Why Sparkle",
 "الإلهام":"Inspiration",
-"Sparkle International College | رحلتك إلى الجامعة":"Sparkle International College | Your journey to university"};
+"التسجيل":"Admissions",
+"المقدمة":"Introduction",
+"مدرسة دولية لمرحلة A-Level · طرابلس":"International A-Level School · Tripoli",
+"طريقك إلى الجامعة":"Your path to university",
+"يبدأ من هنا":"begins here",
+"مدرسة سباركل الثانوية الدولية مؤسسة تعليمية متخصصة في برنامج A-Level الدولي، تُعِدّ طلابها للالتحاق بكليات الطب والهندسة في ليبيا وخارجها.":"Sparkle International College is an educational institution dedicated to the international A-Level programme, preparing its students for admission to medical and engineering faculties in Libya and abroad.",
+"مرّر للمتابعة":"Scroll to continue",
+"كل إنجازٍ عظيم":"Every great achievement",
+"يبدأ بشرارة.":"begins with a spark.",
+"وكل طموحٍ":"And every ambition",
+"يستحق من يُنير طريقه.":"deserves a guiding light.",
+"نرافق طلابنا في المرحلة الحاسمة التي تسبق الجامعة":"We guide our students through the decisive stage before university",
+"مسارٌ أكاديمي واضح من الصف الثاني عشر":"A clear academic pathway from Grade 12",
+"حتى الجامعة":"to university",
+"المرحلة الأولى":"Stage one",
+"AS Level: بناء أساس علمي متين وفق منهج دولي معتمد.":"AS Level: a solid scientific foundation built on an accredited international curriculum.",
+"المرحلة الثانية":"Stage two",
+"A2 Level: تعميق المعرفة والاستعداد للامتحانات الدولية.":"A2 Level: deeper knowledge and full preparation for the international examinations.",
+"الهدف":"The goal",
+"القبول في كليات الطب والهندسة داخل ليبيا وخارجها.":"Admission to medical and engineering faculties in Libya and abroad.",
+"المسارات الأكاديمية":"Academic tracks",
+"مسارك الأكاديمي":"your academic track",
+"المسار الطبي":"Medical Track",
+"مُصمَّم للطلاب الراغبين في دراسة الطب وطب الأسنان والصيدلة والعلوم الصحية.":"Designed for students pursuing medicine, dentistry, pharmacy and the health sciences.",
+"المسار الهندسي":"Engineering Track",
+"أساس متين في الرياضيات والفيزياء للالتحاق بكليات الهندسة وتقنية المعلومات.":"A rigorous grounding in mathematics and physics for engineering and information technology faculties.",
+"أربع ركائز":"Four pillars",
+"لتميّز طلابنا":"of our students’ success",
+"شهادة دولية معتمدة":"Accredited international certificate",
+"شهادة A-Level معترف بها لدى الجامعات في ليبيا وحول العالم.":"An A-Level qualification recognised by universities in Libya and worldwide.",
+"هيئة تدريس متميزة":"Distinguished faculty",
+"نخبة من المعلمين ذوي الكفاءة والخبرة العالية.":"A select team of highly qualified and experienced teachers.",
+"تخصص وتركيز":"Specialised focus",
+"نُكرّس جهودنا لبرنامج A-Level وحده، لنقدّمه بأعلى مستوى.":"We dedicate ourselves solely to the A-Level programme to deliver it at the highest standard.",
+"متابعة أكاديمية فردية":"Individual academic support",
+"نتابع تقدّم كل طالب حتى يوم الامتحان.":"We follow each student’s progress through to exam day.",
+"انضم إلى سباركل، وابدأ المرحلة الأهم في مسيرتك نحو الجامعة.":"Join Sparkle and begin the most important stage of your journey to university.",
+"قدّم طلب التسجيل":"Apply now",
+"طلب تسجيل مبدئي":"Preliminary application",
+"المسار":"Track",
+"إرسال الطلب عبر واتساب":"Submit via WhatsApp",
+"الرؤية":"Vision",
+"المراحل":"Stages",
+"التخصصات":"Tracks",
+"Sparkle International College | طريقك إلى الجامعة":"Sparkle International College | Your path to university"};
 const t=s=>LANG==='en'&&EN[s]||s;
 if(LANG==='en'){
   // swap every Arabic text node / label for its English version
@@ -506,7 +486,7 @@ const clamp=v=>Math.max(0,Math.min(1,v)),seg=(p,a,b)=>clamp((p-a)/(b-a)); // pro
 /* ---------- form -> WhatsApp (no server) ---------- */
 // shortcut: assumes 093-4268756 has WhatsApp; change number here if not
 $('#reg').onsubmit=e=>{e.preventDefault();const f=new FormData(e.target);
-  const msg=`${t('طلب تسجيل مبدئي')}\n${t('اسم الطالب')}: ${f.get('name')}\n${t('الهاتف')}: ${f.get('phone')}\n${t('القسم')}: ${f.get('track')}`;
+  const msg=`${t('طلب تسجيل مبدئي')}\n${t('اسم الطالب')}: ${f.get('name')}\n${t('الهاتف')}: ${f.get('phone')}\n${t('المسار')}: ${f.get('track')}`;
   open('https://wa.me/218934268756?text='+encodeURIComponent(msg),'_blank')};
 
 /* ---------- starfield ---------- */
@@ -621,33 +601,31 @@ function heroIn(){
 }
 if(sessionStorage.introSeen||LITE){intro.remove();heroIn()}else{
   sessionStorage.introSeen=1;document.body.style.overflow='hidden';
-  const emb=$('#intro .emb'),tip=$('#intro .tip'),parts=[...emb.querySelectorAll('.parts path')],running=[];
-  const play=a=>(running.push(a),a);
-  parts.forEach(s=>{const l=s.getTotalLength();s.len=l;Object.assign(s.style,{strokeDasharray:l,strokeDashoffset:l,fillOpacity:0})});
-  // pen tip position: point on a part converted to the svg's own coordinates
-  const toSvg=(s,pt)=>new DOMPoint(pt.x,pt.y).matrixTransform(emb.getScreenCTM().inverse().multiply(s.getScreenCTM()));
+  const off=$('#intro svg.official'),[gTitle,gEmb,gTag]=off.querySelectorAll(':scope > g > g'),running=[],play=a=>(running.push(a),a);
+  const emb=[...gEmb.children],title=[...gTitle.children],tag=[...gTag.children];
+  // outline every official shape in its own colour, hidden until drawn
+  [...emb,...title].forEach(s=>{const l=s.getTotalLength();Object.assign(s.style,{stroke:getComputedStyle(s).fill,strokeWidth:1.6,strokeDasharray:l,strokeDashoffset:l,fillOpacity:0})});
+  tag.forEach(t=>t.style.opacity=0);
+  const eb=gEmb.getBoundingClientRect(),sp=$('#intro .spark');sp.style.left=eb.left+eb.width/2+'px';sp.style.top=eb.top+eb.height/2+'px';
   let closed=false;
   const run=(async()=>{
-    await play(animate('#intro .spark',{scale:[0,1.4,1],opacity:[0,1]},{duration:.8}));
-    play(animate('#intro .spark',{opacity:0,scale:.2},{duration:.4}));
-    tip.style.opacity=1;
-    // draw each part with a glowing pen, one after another
-    for(const s of parts){if(closed)return;const l=s.len;
-      await play(animate(0,1,{duration:Math.min(1.3,Math.max(.45,l/260)),ease:'easeInOut',onUpdate:v=>{
-        s.style.strokeDashoffset=l*(1-v);const q=toSvg(s,s.getPointAtLength(l*v));tip.setAttribute('cx',q.x);tip.setAttribute('cy',q.y)}}))}
-    tip.style.opacity=0;
-    await play(animate(parts,{fillOpacity:1},{duration:.8,delay:stagger(.07)}));
-    play(animate(emb,{filter:['drop-shadow(0 0 0px #f5c230)','drop-shadow(0 0 30px #f5c230aa)','drop-shadow(0 0 12px #f5c23066)']},{duration:1.2}));
-    // then the name is written as an outline and filled
-    await play(animate('#intro .nm',{strokeDashoffset:[700,0]},{duration:1.8,ease:'easeInOut'}));
-    await play(animate('#intro .nm',{fillOpacity:1},{duration:.6}));
-    await play(animate('#intro .tg',{opacity:[0,1],letterSpacing:['10px','2px']},{duration:.8}));
-    await new Promise(r=>setTimeout(r,900));
+    await play(animate(sp,{scale:[0,1.8,1],opacity:[0,1]},{duration:.4,ease:'easeOut'}));
+    play(animate(sp,{scale:[1,40],opacity:[1,0]},{duration:.5,ease:'easeIn'}));
+    play(animate(off,{filter:['drop-shadow(0 0 0px #f5c230)','drop-shadow(0 0 16px #f5c230)']},{duration:.8}));
+    await play(animate(emb,{strokeDashoffset:0},{duration:.85,delay:stagger(.06),ease:[.65,0,.35,1]}));
+    // emblem ignites: fills in with a bright flash
+    play(animate(emb,{fillOpacity:1,strokeOpacity:0},{duration:.3,delay:stagger(.025)}));
+    await play(animate(off,{filter:['drop-shadow(0 0 40px #fff) brightness(1.9)','drop-shadow(0 0 14px #f5c23099) brightness(1)']},{duration:.6}));
+    await play(animate(title,{strokeDashoffset:0},{duration:.5,delay:stagger(.04),ease:'easeOut'}));
+    play(animate(title,{fillOpacity:1,strokeOpacity:0},{duration:.3,delay:stagger(.02)}));
+    await play(animate(tag,{opacity:[0,1]},{duration:.3,delay:stagger(.02)}));
+    await new Promise(r=>setTimeout(r,700));
   })();
   async function closeIntro(){if(closed)return;closed=true;running.forEach(a=>a.complete());warp=1.2;
-    await animate('#intro .stage-i',{scale:[1,2.6],opacity:[1,0],filter:['blur(0px)','blur(12px)']},{duration:.7,ease:'easeIn'});
-    await animate(intro,{opacity:0},{duration:.5});
-    intro.remove();document.body.style.overflow='';heroIn()}
+    heroIn(); // hero animates in behind the leaving intro: one continuous reveal
+    await animate('#intro .stage-i',{scale:[1,1.5],opacity:[1,0],filter:['blur(0px)','blur(10px)']},{duration:.6,ease:'easeIn'});
+    await animate(intro,{opacity:0},{duration:.4});
+    intro.remove();document.body.style.overflow=''}
   run.then(closeIntro);$('#skip').onclick=closeIntro;
 }
 }
